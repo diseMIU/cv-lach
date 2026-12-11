@@ -26,86 +26,89 @@ import { cvData } from '../data/cv';
   </head>
   <body class="bg-[var(--bg-page)] text-[var(--ink-main)] font-sans antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--accent-ink)] transition-colors duration-200">
     <!-- Presentación inicial más pausada (fundido Iso -> Logo horizontal) -->
-    <div
-      id="intro-splash"
-      class="fixed inset-0 z-50 bg-[var(--bg-page)] text-[var(--ink-main)] flex flex-col items-center justify-between py-10 px-6 no-print"
-      aria-label="Presentación L▲Ch"
+<div
+  id="intro-splash"
+  class="fixed inset-0 z-50 bg-[var(--bg-page)] text-[var(--ink-main)] flex flex-col items-center justify-between py-10 px-6 no-print"
+  aria-label="Presentación L▲Ch"
+>
+  <div class="w-full max-w-md flex justify-end">
+    <button
+      type="button"
+      id="skip-splash-btn"
+      class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 border border-[var(--border-hard)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
     >
-      <div class="w-full max-w-md flex justify-end">
-        <button
-          type="button"
-          id="skip-splash-btn"
-          class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 border border-[var(--border-hard)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
-        >
-          Saltar ↗
-        </button>
+      Saltar ↗
+    </button>
+  </div>
+
+<!-- Escenario central centrado en ambos ejes -->
+  <div
+    id="splash-stage"
+    class="w-full max-w-md mx-auto my-auto grid place-items-center text-center"
+  >
+    <!-- Fase 1: Isotipo cuadrado + heading inicial -->
+    <div id="splash-iso-stage" class="w-full flex flex-col items-center justify-center opacity-100 scale-100">
+      <img
+        src="/LACh-Iso-light.png"
+        alt="Isotipo L▲Ch"
+        class="asset-light block mx-auto w-44 h-44 sm:w-52 sm:h-52 object-contain"
+      />
+      <img
+        src="/LACh-Iso-dark.png"
+        alt="Isotipo L▲Ch"
+        class="asset-dark block mx-auto w-44 h-44 sm:w-52 sm:h-52 object-contain"
+      />
+
+      <div class="mt-6 w-full flex flex-col items-center justify-center">
+        <img
+          src="/LACh-heading-light.png"
+          alt="Luciano A. Chiesa — Branding & Web Designer"
+          class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
+        />
+        <img
+          src="/LACh-heading-dark.png"
+          alt="Luciano A. Chiesa — Branding & Web Designer"
+          class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
+        />
       </div>
-
-      <!-- Escenario central de morph/fundido -->
-      <div class="relative w-full max-w-sm flex flex-col items-center justify-center my-auto">
-        <!-- Fase 1: Isotipo cuadrado + heading inicial -->
-        <div id="splash-iso-stage" class="flex flex-col items-center justify-center opacity-100 scale-100">
-          <img
-            src="/LACh-Iso-light.png"
-            alt="Isotipo L▲Ch"
-            class="asset-light w-44 h-44 sm:w-52 sm:h-52 object-contain"
-          />
-          <img
-            src="/LACh-Iso-dark.png"
-            alt="Isotipo L▲Ch"
-            class="asset-dark w-44 h-44 sm:w-52 sm:h-52 object-contain"
-          />
-
-          <div class="mt-6 flex justify-center w-full">
-            <img
-              src="/LACh-heading-light.png"
-              alt="Luciano A. Chiesa — Branding & Web Designer"
-              class="asset-light w-64 sm:w-72 h-auto object-contain"
-            />
-            <img
-              src="/LACh-heading-dark.png"
-              alt="Luciano A. Chiesa — Branding & Web Designer"
-              class="asset-dark w-64 sm:w-72 h-auto object-contain"
-            />
-          </div>
-        </div>
-
-        <!-- Fase 2: Logo horizontal + heading emparejados -->
-        <div
-          id="splash-logo-stage"
-          class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-95 pointer-events-none"
-        >
-          <img
-            src="/LACh-logo-light.png"
-            alt="Logo L▲Ch"
-            class="asset-light w-64 sm:w-72 h-auto object-contain"
-          />
-          <img
-            src="/LACh-logo-dark.png"
-            alt="Logo L▲Ch"
-            class="asset-dark w-64 sm:w-72 h-auto object-contain"
-          />
-
-          <div class="mt-6 flex justify-center w-full">
-            <img
-              src="/LACh-heading-light.png"
-              alt="Luciano A. Chiesa — Branding & Web Designer"
-              class="asset-light w-64 sm:w-72 h-auto object-contain"
-            />
-            <img
-              src="/LACh-heading-dark.png"
-              alt="Luciano A. Chiesa — Branding & Web Designer"
-              class="asset-dark w-64 sm:w-72 h-auto object-contain"
-            />
-          </div>
-        </div>
-      </div>
-
-      <!-- Pie de presentación -->
-      <a href="#" class="font-mono text-xs sm:text-sm tracking-wider text-[var(--ink-main)] hover:underline">
-        www.lach.com.ar
-      </a>
     </div>
+
+    <!-- Fase 2: Logo horizontal + heading emparejados -->
+    <div
+      id="splash-logo-stage"
+      class="w-full flex flex-col items-center justify-center opacity-0 scale-95 pointer-events-none"
+    >
+      <img
+        src="/LACh-logo-light.png"
+        alt="Logo L▲Ch"
+        class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
+      />
+      <img
+        src="/LACh-logo-dark.png"
+        alt="Logo L▲Ch"
+        class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
+      />
+
+      <div class="mt-6 w-full flex flex-col items-center justify-center">
+        <img
+          src="/LACh-heading-light.png"
+          alt="Luciano A. Chiesa — Branding & Web Designer"
+          class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
+        />
+        <img
+          src="/LACh-heading-dark.png"
+          alt="Luciano A. Chiesa — Branding & Web Designer"
+          class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de presentación -->
+  <a href="#" class="font-mono text-xs sm:text-sm tracking-wider text-[var(--ink-main)] hover:underline">
+    www.lach.com.ar
+  </a>
+</div>
 
     <ConstructivistMarks />
 

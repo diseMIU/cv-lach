@@ -100,6 +100,38 @@ html.dark .asset-dark {
     paint-order: stroke fill;
     text-shadow: none;
   }
+/* Splash introductorio */
+#intro-splash {
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#intro-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#splash-stage {
+  display: grid;
+  place-items: center;
+}
+
+#splash-iso-stage,
+#splash-logo-stage {
+  grid-area: 1 / 1;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#intro-splash.is-morphed #splash-iso-stage {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+#intro-splash.is-morphed #splash-logo-stage {
+  opacity: 1;
+  transform: scale(1);
+}
 
   @media (min-width: 768px) {
     .hero-outline-text,
