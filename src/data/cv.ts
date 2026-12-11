@@ -2,7 +2,7 @@ export const cvData = {
   nombre: "LUCIANO A. CHIESA",
   titulo: "Diseñador Gráfico-Web / Gestor RRSS",
   subtitulo: "GRAPHIC & WEB DESIGNER",
-  bio: "Diseñador Gráfico-Web y Gestor de RRSS con experiencia en los sectores de las Artes Gráficas y Digital.",
+  bio: "Diseñador Gráfico/Web y Gestor de RRSS con experiencia en Artes Gráficas y Digital.",
   contacto: {
     telefono: "(+54) 362 514-3382",
     web: "https://www.lach.com.ar",
@@ -11,21 +11,21 @@ export const cvData = {
   },
   habilidades: [
     "Diseño Gráfico online / offline",
-    "Maquetado Web",
-    "Motion Graphics RRSS",
-    "Gestión de Comunidades",
+    "Implementación Web",
     "Gestión y Admin. de Cuentas",
+    "Gestión de Comunidades",    
+    "Motion Graphics RRSS",
     "Redacción creativa",
-  
   ],
   experienciaDestacada: [
     {
       periodo: "2023 / Hoy",
-      rol: "Diseño Gráfico y Supervisión DG",
+      rol: "Diseño Gráfico/Web y Supervisión DG",
       empresa: "Hey Harvey (Agencia de Marketing)",
       tareas: [
-        "Supervisión de diseñadores gráficos de Marketing Digital.",
-        "Creación de piezas para RRSS y Web.",
+        "Implementación y Desarrollo Web",
+        "Supervisión de Diseñadores Gráficos de Marketing Digital.",        
+        "Creación de piezas para RRSS, Branding & Web.",
         "Edición de fotografías.",
       ],
     },

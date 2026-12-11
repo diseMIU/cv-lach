@@ -11,6 +11,7 @@
   --border-hard: #2B2D2F;
   --card-invert-bg: #2B2D2F;
   --card-invert-ink: #F4F3EF;
+  --accent-amber: #ffb703;
 }
 
 html.dark {
@@ -30,9 +31,11 @@ html.dark {
 .asset-dark {
   display: none;
 }
+
 html.dark .asset-light {
   display: none;
 }
+
 html.dark .asset-dark {
   display: block;
 }
@@ -55,7 +58,7 @@ html.dark .asset-dark {
     opacity: 0.45;
   }
 
-.nav-fixed {
+  .nav-fixed {
     position: fixed;
     top: 0;
     left: 0;
@@ -86,12 +89,98 @@ html.dark .asset-dark {
     color: var(--accent-ink);
   }
 
-  .hero-outline-text {
+  /* Subtítulo GRAPHIC & WEB DESIGNER: calado limpio en light y dark */
+  .hero-outline-text,
+  .hero-role-outline {
+    font-weight: 900;
+    letter-spacing: 0.02em;
     color: transparent;
-    -webkit-text-stroke: 1.75px var(--ink-main);
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.1px var(--ink-main);
+    paint-order: stroke fill;
+    text-shadow: none;
   }
+
+  @media (min-width: 768px) {
+    .hero-outline-text,
+    .hero-role-outline {
+      -webkit-text-stroke: 1.75px var(--ink-main);
+    }
+  }
+
+  html.dark .hero-outline-text,
+  html.dark .hero-role-outline,
+  [data-theme="dark"] .hero-outline-text,
+  [data-theme="dark"] .hero-role-outline {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.1px var(--ink-main);
+  }
+
+  @media (min-width: 768px) {
+    html.dark .hero-outline-text,
+    html.dark .hero-role-outline,
+    [data-theme="dark"] .hero-outline-text,
+    [data-theme="dark"] .hero-role-outline {
+      -webkit-text-stroke: 1.65px var(--ink-main);
+    }
+  }
+
   .heading-asset-tone {
     filter: contrast(1.25) saturate(1.1);
+  }
+}
+
+/* Resaltado de títulos en Educación: amarillo -> naranja-amarillo en hover */
+.edu-title-highlight,
+html.dark .edu-title-highlight,
+[data-theme="dark"] .edu-title-highlight {
+  display: inline;
+  background-color: var(--accent);
+  color: #121110 !important;
+  -webkit-text-fill-color: #121110 !important;
+  padding: 0.08em 0.35em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.edu-title-highlight:hover,
+html.dark .edu-title-highlight:hover,
+[data-theme="dark"] .edu-title-highlight:hover {
+  background-color: var(--accent-amber);
+  color: #121110 !important;
+  -webkit-text-fill-color: #121110 !important;
+}
+
+/* Pastilla DISPONIBLE PARA PROYECTO: intermitencia ágil y legible en light y dark */
+@keyframes pill-blink-yellow {
+  0%, 49% {
+    background-color: var(--accent);
+    color: #121110;
+    border-color: #121110;
+  }
+  50%, 100% {
+    background-color: #121110;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.badge-available-blink {
+  animation: pill-blink-yellow 0.85s steps(2, end) infinite;
+}
+
+/* Evita que estilos hover queden pegados tras tocar en pantallas táctiles */
+@media (hover: none) {
+  .nav-box:hover {
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+  }
+
+  html.dark .nav-box:hover {
+    background-color: var(--bg-page);
+    color: var(--ink-main);
   }
 }
 
@@ -99,6 +188,7 @@ html.dark .asset-dark {
 #intro-splash {
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
+
 #intro-splash.is-hidden {
   opacity: 0;
   visibility: hidden;
@@ -209,9 +299,11 @@ html.dark .asset-dark {
     margin-top: 3.5mm !important;
   }
 
-  * {
-    transition: none !important;
+  .badge-available-blink {
     animation: none !important;
+    background-color: var(--accent) !important;
+    color: #121110 !important;
+    border-color: #121110 !important;
   }
 
   #contacto {
