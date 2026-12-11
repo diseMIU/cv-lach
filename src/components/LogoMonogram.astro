@@ -1,0 +1,21 @@
+---
+const { size = "md" } = Astro.props;
+const dimensions = size === "lg" ? "w-48 h-12" : "w-32 h-8";
+---
+<svg viewBox="0 0 200 50" class={`${dimensions} border border-[#3A3C3E]`} aria-label="LACh Logo">
+  <!-- L -->
+  <rect x="0" y="0" width="50" height="50" fill="#D5D5D2" />
+  <text x="25" y="37" text-anchor="middle" fill="#3A3C3E" font-family="sans-serif" font-weight="900" font-size="32">L</text>
+  
+  <!-- ▲ (A invertida en bloque oscuro) -->
+  <rect x="50" y="0" width="50" height="50" fill="#3A3C3E" />
+  <polygon points="75,12 58,38 92,38" fill="#D5D5D2" />
+  
+  <!-- C -->
+  <rect x="100" y="0" width="50" height="50" fill="#D5D5D2" stroke="#3A3C3E" stroke-width="0.5" />
+  <text x="125" y="37" text-anchor="middle" fill="#3A3C3E" font-family="sans-serif" font-weight="900" font-size="32">C</text>
+  
+  <!-- h -->
+  <rect x="150" y="0" width="50" height="50" fill="#D5D5D2" stroke="#3A3C3E" stroke-width="0.5" />
+  <text x="175" y="37" text-anchor="middle" fill="#3A3C3E" font-family="sans-serif" font-weight="900" font-size="32">h</text>
+</svg>

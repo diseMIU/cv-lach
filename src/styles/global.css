@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #F4F3EF;
+  --bg-surface: #ECEAE4;
+  --bg-muted: #D5D5D2;
+  --ink-main: #2B2D2F;
+  --ink-soft: #3A3C3E;
+  --accent: #D6E600;
+  --accent-ink: #121110;
+  --border-hard: #2B2D2F;
+  --card-invert-bg: #2B2D2F;
+  --card-invert-ink: #F4F3EF;
+}
+
+html.dark {
+  --bg-page: #111110;
+  --bg-surface: #1A1918;
+  --bg-muted: #242321;
+  --ink-main: #F4F3EF;
+  --ink-soft: #C8C6C0;
+  --accent: #D6E600;
+  --accent-ink: #111110;
+  --border-hard: #E6E4DD;
+  --card-invert-bg: #1F1E1C;
+  --card-invert-ink: #F4F3EF;
+}
+
+/* Alternancia de assets Light / Dark */
+.asset-dark {
+  display: none;
+}
+html.dark .asset-light {
+  display: none;
+}
+html.dark .asset-dark {
+  display: block;
+}
+
+@layer components {
+  .grid-guide {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: rgba(128, 128, 124, 0.14);
+  }
+
+  .reg-cross {
+    position: fixed;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--ink-soft);
+    opacity: 0.45;
+  }
+
+.nav-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--ink-main);
+    border-bottom: 1px solid color-mix(in srgb, var(--border-hard) 22%, transparent);
+  }
+
+  html.dark .nav-fixed {
+    background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--ink-main);
+    border-bottom: 1px solid color-mix(in srgb, var(--border-hard) 24%, transparent);
+  }
+
+  .nav-box {
+    border: 2px solid var(--border-hard);
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+  }
+
+  .nav-box:hover {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .hero-outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.75px var(--ink-main);
+  }
+  .heading-asset-tone {
+    filter: contrast(1.25) saturate(1.1);
+  }
+}
+
+/* Splash introductorio */
+#intro-splash {
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+#intro-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#splash-iso-stage,
+#splash-logo-stage {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#intro-splash.is-morphed #splash-iso-stage {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+#intro-splash.is-morphed #splash-logo-stage {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-splash {
+    display: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+
+  html,
+  body {
+    background: #F4F3EF !important;
+    color: #2B2D2F !important;
+    font-size: 9.5pt;
+    line-height: 1.32;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Ocultar elementos interactivos / no imprimibles */
+  .no-print,
+  #intro-splash,
+  header.nav-fixed,
+  #mobile-nav-drawer,
+  button {
+    display: none !important;
+  }
+
+  /* Mostrar todos los bloques revelados sin desplazamientos ni opacidad 0 */
+  .reveal-block,
+  .reveal-block *,
+  #contacto,
+  #contacto * {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  /* Quitar padding superior reservado al header fijo */
+  #top {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Equilibrar el avatar al imprimir para que no invada el título ni quede pegado */
+  #top img[alt="Retrato de Luciano A. Chiesa"] {
+    object-position: 50% 15% !important;
+  }
+
+  #top .sm\:float-left {
+    float: left !important;
+    width: 34mm !important;
+    height: 34mm !important;
+    max-width: none !important;
+    margin: 2mm 4.5mm 2mm 0 !important;
+  }
+
+  /* Compactar espaciados verticales para encajar limpiamente en 2 páginas */
+  section,
+  article,
+  #contacto {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .p-5,
+  .sm\:p-6,
+  .p-6,
+  .sm\:p-8 {
+    padding: 3.5mm !important;
+  }
+
+  .mt-6,
+  .sm\:mt-8,
+  .mt-8,
+  .sm\:mt-10 {
+    margin-top: 3.5mm !important;
+  }
+
+  .space-y-6 > :not([hidden]) ~ :not([hidden]),
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 3.5mm !important;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  #contacto {
+    background: #2B2D2F !important;
+    color: #F4F3EF !important;
+    border-color: #121110 !important;
+    margin-top: 4mm !important;
+  }
+
+  #contacto a {
+    color: #F4F3EF !important;
+    text-decoration: underline !important;
+  }
+}

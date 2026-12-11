@@ -1,16 +1,663 @@
 ---
+import '../styles/global.css';
+import ConstructivistMarks from '../components/ConstructivistMarks.astro';
+import { cvData } from '../data/cv';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/LACh-Iso-light.png" />
+    <title>{cvData.nombre} — CV</title>
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('cv-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-page)] text-[var(--ink-main)] font-sans antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--accent-ink)] transition-colors duration-200">
+    <!-- Presentación inicial más pausada (fundido Iso -> Logo horizontal) -->
+    <div
+      id="intro-splash"
+      class="fixed inset-0 z-50 bg-[var(--bg-page)] text-[var(--ink-main)] flex flex-col items-center justify-between py-10 px-6 no-print"
+      aria-label="Presentación L▲Ch"
+    >
+      <div class="w-full max-w-md flex justify-end">
+        <button
+          type="button"
+          id="skip-splash-btn"
+          class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 border border-[var(--border-hard)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
+        >
+          Saltar ↗
+        </button>
+      </div>
+
+      <!-- Escenario central de morph/fundido -->
+      <div class="relative w-full max-w-sm flex flex-col items-center justify-center my-auto">
+        <!-- Fase 1: Isotipo cuadrado + heading inicial -->
+        <div id="splash-iso-stage" class="flex flex-col items-center justify-center opacity-100 scale-100">
+          <img
+            src="/LACh-Iso-light.png"
+            alt="Isotipo L▲Ch"
+            class="asset-light w-44 h-44 sm:w-52 sm:h-52 object-contain"
+          />
+          <img
+            src="/LACh-Iso-dark.png"
+            alt="Isotipo L▲Ch"
+            class="asset-dark w-44 h-44 sm:w-52 sm:h-52 object-contain"
+          />
+
+          <div class="mt-6 flex justify-center w-full">
+            <img
+              src="/LACh-heading-light.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-light w-64 sm:w-72 h-auto object-contain"
+            />
+            <img
+              src="/LACh-heading-dark.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-dark w-64 sm:w-72 h-auto object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- Fase 2: Logo horizontal + heading emparejados -->
+        <div
+          id="splash-logo-stage"
+          class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-95 pointer-events-none"
+        >
+          <img
+            src="/LACh-logo-light.png"
+            alt="Logo L▲Ch"
+            class="asset-light w-64 sm:w-72 h-auto object-contain"
+          />
+          <img
+            src="/LACh-logo-dark.png"
+            alt="Logo L▲Ch"
+            class="asset-dark w-64 sm:w-72 h-auto object-contain"
+          />
+
+          <div class="mt-6 flex justify-center w-full">
+            <img
+              src="/LACh-heading-light.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-light w-64 sm:w-72 h-auto object-contain"
+            />
+            <img
+              src="/LACh-heading-dark.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-dark w-64 sm:w-72 h-auto object-contain"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie de presentación -->
+      <a href="#" class="font-mono text-xs sm:text-sm tracking-wider text-[var(--ink-main)] hover:underline">
+        www.lach.com.ar
+      </a>
+    </div>
+
+    <ConstructivistMarks />
+
+    <!-- Nav fijo: logo horizontal L▲Ch + menú hamburguesa en mobile -->
+    <header class="nav-fixed no-print">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
+        <a
+          href="#top"
+          class="px-2 sm:px-3 py-1.5 flex items-center shrink-0 transition-transform duration-200 ease-out hover:scale-[1.04] active:scale-[0.98]"
+          aria-label="Inicio L▲Ch"
+        >
+          <img
+            src="/LACh-logo-light.png"
+            alt="Logo horizontal L▲Ch"
+            decoding="sync"
+            class="asset-light h-7 sm:h-9 w-auto object-contain"
+          />
+          <img
+            src="/LACh-logo-dark.png"
+            alt="Logo horizontal L▲Ch"
+            decoding="sync"
+            class="asset-dark h-7 sm:h-9 w-auto object-contain"
+          />
+        </a>
+
+        <!-- Navegación centrada en el medio en escritorio (md+) -->
+        <nav
+          aria-label="Navegación principal"
+          class="hidden md:flex md:flex-1 items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
+        >
+          <a href="#skills" class="nav-box px-3 py-2">Skills / Exp.</a>
+          <a href="#contacto" class="nav-box px-3 py-2">Contacto</a>
+        </nav>
+
+        <!-- Acciones derechas en escritorio (md+) -->
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <a
+            href="https://www.behance.net/LACh_"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Behance L▲Ch (www.behance.net/LACh_)"
+            aria-label="Abrir portafolio Behance LACh_"
+            class="nav-box p-2 inline-flex items-center justify-center"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
+              <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.behance.net/MiPortfolio?fb_aggregation_id=288381481237582"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Behance MiPorfolio (www.behance.net/MiPortfolio)"
+            aria-label="Abrir portafolio Behance MiPorfolio"
+            class="nav-box p-2 inline-flex items-center justify-center"
+          >
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-[2px] border border-current">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3 fill-current shrink-0">
+                <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+              </svg>
+            </span>
+          </a>
+
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Cambiar tema claro u oscuro"
+            title="Cambiar tema claro / oscuro"
+            class="nav-box p-2 inline-flex items-center justify-center cursor-pointer"
+          >
+            <svg data-icon-moon aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+            <svg data-icon-sun aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-2 hidden">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="export-pdf-btn"
+            class="px-3.5 py-2 text-xs font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-2 border-[#121110] hover:opacity-90 active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+          >
+            PDF ↗
+          </button>
+        </div>
+
+        <!-- Controles compactos + hamburguesa en móvil (< md) -->
+        <div class="flex md:hidden items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="export-pdf-btn-mobile"
+            class="px-2.5 py-2 text-[11px] font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-2 border-[#121110] cursor-pointer"
+          >
+            PDF ↗
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Abrir menú de navegación"
+            class="nav-box p-2 inline-flex items-center justify-center cursor-pointer"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current stroke-2">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer desplegable en móvil -->
+      <div
+        id="mobile-nav-drawer"
+        class="hidden md:hidden border-t border-[var(--border-hard)]/25 bg-[var(--bg-surface)] px-4 py-4 space-y-4"
+      >
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider">
+          <a href="#skills" data-mobile-nav-link class="nav-box px-3 py-2.5">Skills / Exp.</a>
+          <a href="#contacto" data-mobile-nav-link class="nav-box px-3 py-2.5">Contacto</a>
+        </nav>
+
+        <div class="pt-3 border-t border-[var(--border-hard)]/20 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <a
+              href="https://www.behance.net/LACh_"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir portafolio Behance LACh_"
+              class="nav-box p-2 inline-flex items-center justify-center"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
+                <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.behance.net/MiPortfolio?fb_aggregation_id=288381481237582"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir portafolio Behance MiPorfolio"
+              class="nav-box p-2 inline-flex items-center justify-center"
+            >
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-[2px] border border-current">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3 fill-current shrink-0">
+                  <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle-btn-mobile"
+            aria-pressed="false"
+            aria-label="Cambiar tema claro u oscuro"
+            class="nav-box px-3 py-2 text-xs font-mono font-bold uppercase inline-flex items-center gap-2 cursor-pointer"
+          >
+            <svg data-icon-moon-mobile aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+            <svg data-icon-sun-mobile aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current stroke-2 hidden">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <span>Tema</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div id="top" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-20 pb-8 md:pt-24 md:pb-12">
+
+      <!-- Hero constructivista -->
+      <section class="relative border-2 border-[var(--border-hard)] bg-[var(--bg-surface)] p-4 sm:p-6 md:p-8 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--ink-soft)] mb-5 sm:mb-6">
+          <span>RESISTENCIA / CORRIENTES · NEA, ARGENTINA</span>
+          <span class="px-2.5 py-0.5 bg-[var(--accent)] text-[var(--accent-ink)] border border-[#121110] font-bold">
+            ■ DISPONIBLE PARA PROYECTOS
+          </span>
+        </div>
+
+        <!-- Fila principal del Hero: Titulado (6 cols) + Avatar y Cita en pastilla (6 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <!-- Columna izquierda: Titulado -->
+          <div class="lg:col-span-6">
+            <span class="inline-block bg-[var(--ink-main)] text-[var(--bg-page)] text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 mb-3 sm:mb-4">
+              CV / PERFIL PROFESIONAL
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl xl:text-[3.75rem] font-black uppercase tracking-tight leading-[0.95] break-words">
+              <span class="block text-[var(--ink-main)]">{cvData.nombre}</span>
+              <span class="block hero-outline-text mt-1.5">{cvData.subtitulo}</span>
+            </h1>
+          </div>
+
+          <!-- Columna derecha: Avatar + cita en pastilla alineados al lado del titulado -->
+          <div class="lg:col-span-6 flex flex-col justify-end pt-2 lg:pt-8">
+            <div class="relative flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-5">
+              <!-- Avatar + sello Iso con sombra suave -->
+              <div class="relative z-20 w-full max-w-[190px] aspect-square sm:w-40 sm:h-40 shrink-0">
+                <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#121110]/20 blur-[2px] pointer-events-none"></div>
+                <div class="relative w-full h-full border-2 border-[#121110] bg-[#ECEAE4] overflow-hidden">
+                  <img
+                    src="/avatar.jpg"
+                    alt="Retrato de Luciano A. Chiesa"
+                    loading="eager"
+                    decoding="sync"
+                    class="w-full h-full object-cover object-[50%_10%]"
+                  />
+                </div>
+
+                <!-- Isotipo cuadrado integrado en la esquina superior del retrato -->
+                <div class="absolute -top-3 -right-3 z-30 w-10 h-10 sm:w-11 sm:h-11 border-2 border-[#121110] bg-[var(--bg-page)] p-1 shadow-[2px_2px_0px_rgba(18,17,16,0.35)]">
+                  <img
+                    src="/LACh-Iso-light.png"
+                    alt="Isotipo L▲Ch"
+                    class="asset-light w-full h-full object-contain"
+                  />
+                  <img
+                    src="/LACh-Iso-dark.png"
+                    alt="Isotipo L▲Ch"
+                    class="asset-dark w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+
+              <!-- Pastilla amarilla ácida con ícono de comillas y cita en cursiva -->
+              <div class="relative z-10 flex-1 border-2 border-[var(--border-hard)] bg-[var(--accent)] text-[var(--accent-ink)] p-4 flex flex-col justify-between">
+                <div class="flex items-start gap-2.5">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="w-5 h-5 fill-current shrink-0 mt-0.5 opacity-85"
+                  >
+                    <path d="M6.5 6C4.57 6 3 7.57 3 9.5V14h4.5v4H3v1.5C3 20.33 3.67 21 4.5 21h3C8.88 21 10 19.88 10 18.5V9.5C10 7.57 8.43 6 6.5 6Zm11 0C15.57 6 14 7.57 14 9.5V14h4.5v4H14v1.5c0 .83.67 1.5 1.5 1.5h3c1.38 0 2.5-1.12 2.5-2.5V9.5C21 7.57 19.43 6 17.5 6Z" />
+                  </svg>
+
+                  <blockquote class="italic text-xs sm:text-[13.5px] font-semibold leading-snug">
+                    Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al 'error'.
+                  </blockquote>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t-2 border-[#121110] flex items-center justify-between gap-3">
+                  <a
+                    href="#experiencia"
+                    class="text-xs font-black uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1.5"
+                  >
+                    <span>VER EXPERIENCIA</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 bg-[#121110] text-[var(--accent)] text-[10px] leading-none">
+                      ↗
+                    </span>
+                  </a>
+
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-wider opacity-75">
+                    PORTFOLIO / CV
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra inferior de métricas + Portafolios Behance centrados respecto a la página -->
+        <div class="mt-6 sm:mt-8 pt-4 border-t border-[var(--border-hard)]/25 flex flex-col items-center text-center gap-4">
+          <div class="w-full max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div>
+              <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">+15</p>
+              <p class="text-[var(--ink-soft)]">Años de trayectoria</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">03</p>
+              <p class="text-[var(--ink-soft)]">Ejes: Diseño · Web · Pauta</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">NEA</p>
+              <p class="text-[var(--ink-soft)]">Chaco &amp; Corrientes</p>
+            </div>
+          </div>
+
+          <div class="w-full max-w-3xl mx-auto pt-3 border-t border-[var(--border-hard)]/20 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-mono">
+            <a
+              href="https://www.behance.net/LACh_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
+                <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+              </svg>
+              <span>www.behance.net/LACh_</span>
+            </a>
+
+            <span aria-hidden="true" class="text-[var(--ink-soft)] font-bold">|</span>
+
+            <a
+              href="https://www.behance.net/MiPortfolio?fb_aggregation_id=288381481237582"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors"
+            >
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-[2px] border border-current">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3 fill-current shrink-0">
+                  <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+                </svg>
+              </span>
+              <span>www.behance.net/MiPorfolio</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grilla constructivista principal -->
+      <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Columna izquierda: #skills, educación y contacto -->
+        <aside id="skills" class="lg:col-span-4 space-y-6 scroll-mt-20">
+          <section class="border-2 border-[var(--border-hard)] bg-[var(--bg-surface)] p-5 sm:p-6 reveal-block">
+            <div class="flex items-center justify-between border-b-2 border-[var(--border-hard)] pb-2 mb-4">
+              <h2 class="text-xs font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Skills</h2>
+              <span class="w-3 h-3 bg-[var(--accent)] border border-[#121110] inline-block"></span>
+            </div>
+
+            <p class="text-sm leading-relaxed mb-5 text-[var(--ink-soft)]">
+              {cvData.bio}
+            </p>
+
+            <ul class="space-y-2.5">
+              {cvData.habilidades.map((skill, idx) => (
+                <li class="group flex items-center justify-between border border-[var(--border-hard)]/50 bg-[var(--bg-page)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[var(--ink-main)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]">
+                  <span>{skill}</span>
+                  <span class="font-mono opacity-70">0{idx + 1}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="border-2 border-[var(--border-hard)] bg-[var(--bg-muted)] p-5 sm:p-6 reveal-block">
+            <h2 class="bg-[var(--ink-main)] text-[var(--bg-page)] text-xs font-black tracking-[0.2em] uppercase px-3 py-1.5 mb-4 inline-block">
+              Educación
+            </h2>
+            <div class="space-y-4">
+              {cvData.educacion.map((edu) => (
+                <div class="border-l-4 border-[var(--border-hard)] pl-3">
+                  <span class="font-mono text-xs font-bold text-[var(--ink-soft)]">{edu.anio}</span>
+                  <p class="font-bold text-sm leading-snug text-[var(--ink-main)]">{edu.titulo}</p>
+                  <p class="text-xs text-[var(--ink-soft)]">{edu.institucion}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="contacto"
+            class="break-inside-avoid print:break-inside-avoid border-2 border-[var(--border-hard)] bg-[var(--card-invert-bg)] text-[var(--card-invert-ink)] p-5 sm:p-6 reveal-block scroll-mt-20"
+          >
+            <h2 class="text-xs font-black tracking-[0.2em] uppercase text-[var(--accent)] mb-3">
+              Contacto
+            </h2>
+            <div class="space-y-2 text-sm">
+              <p class="font-mono">
+                <a
+                  href={`https://wa.me/${cvData.contacto.telefono.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline underline-offset-4 hover:text-[var(--accent)]"
+                >
+                  {cvData.contacto.telefono}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${cvData.contacto.email}`} class="underline underline-offset-4 hover:text-[var(--accent)] break-all">
+                  {cvData.contacto.email}
+                </a>
+              </p>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Columna derecha: Experiencia -->
+        <section id="experiencia" class="lg:col-span-8 space-y-6 scroll-mt-20">
+          <div class="border-2 border-[var(--border-hard)] bg-[var(--bg-page)] p-5 sm:p-6 md:p-8 reveal-block">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--border-hard)] pb-3 mb-6">
+              <h2 class="text-sm font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Experiencia Destacada</h2>
+              <span class="text-xs font-mono font-bold bg-[var(--bg-muted)] text-[var(--ink-main)] px-2 py-0.5 border border-[var(--border-hard)]">
+                2019 — ACTUAL
+              </span>
+            </div>
+
+            <div class="space-y-6">
+              {cvData.experienciaDestacada.map((exp) => (
+                <article class="group border border-[var(--border-hard)]/50 bg-[var(--bg-surface)] text-[var(--ink-main)] p-4 transition-all duration-200 hover:translate-x-1 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:border-[#121110]">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-black text-base uppercase tracking-tight">{exp.rol}</h3>
+                    <span class="font-mono text-xs font-bold bg-[var(--ink-main)] text-[var(--bg-page)] group-hover:bg-[#121110] group-hover:text-[var(--accent)] px-2.5 py-0.5 transition-colors">
+                      {exp.periodo}
+                    </span>
+                  </div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[var(--ink-soft)] group-hover:text-[var(--accent-ink)]/85 mb-3 transition-colors">
+                    {exp.empresa}
+                  </p>
+                  <ul class="list-disc list-inside text-sm space-y-1 text-[var(--ink-main)]/90 group-hover:text-[var(--accent-ink)] transition-colors">
+                    {exp.tareas.map((tarea) => <li>{tarea}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <details class="border-2 border-[var(--border-hard)] bg-[var(--bg-surface)] p-5 sm:p-6 group reveal-block">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-xs uppercase tracking-[0.18em] text-[var(--ink-main)]">
+              <span>Trayectoria anterior (2006 – 2019)</span>
+              <span class="bg-[var(--ink-main)] text-[var(--bg-page)] px-2 py-0.5 font-mono group-open:rotate-45 transition-transform shrink-0">+</span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-[var(--border-hard)]/30 space-y-3 text-sm text-[var(--ink-main)]">
+              {cvData.experienciaAnterior.map((item) => (
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-[var(--border-hard)]/15 pb-2 last:border-b-0">
+                  <span><strong>{item.rol}</strong> — {item.empresa}</span>
+                  <span class="text-xs font-mono text-[var(--ink-soft)]">{item.periodo}</span>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+
+      </main>
+    </div>
+
+    <script>
+      // Animación de presentación: Iso -> Logo horizontal -> entrada al CV
+      const splash = document.getElementById('intro-splash');
+      const skipSplashBtn = document.getElementById('skip-splash-btn');
+
+      const closeSplash = () => {
+        splash?.classList.add('is-hidden');
+      };
+
+      if (splash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const morphTimer = window.setTimeout(() => {
+          splash.classList.add('is-morphed');
+        }, 1400);
+
+        const exitTimer = window.setTimeout(() => {
+          closeSplash();
+        }, 3200);
+
+        skipSplashBtn?.addEventListener('click', () => {
+          window.clearTimeout(morphTimer);
+          window.clearTimeout(exitTimer);
+          closeSplash();
+        });
+      } else {
+        closeSplash();
+      }
+
+      // Reveal al hacer scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-block').forEach((el) => observer.observe(el));
+
+      // Switch Light / Dark con ícono
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const moonIcon = themeBtn?.querySelector('[data-icon-moon]');
+      const sunIcon = themeBtn?.querySelector('[data-icon-sun]');
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileThemeBtn = document.getElementById('theme-toggle-btn-mobile');
+      const moonMobile = mobileThemeBtn?.querySelector('[data-icon-moon-mobile]');
+      const sunMobile = mobileThemeBtn?.querySelector('[data-icon-sun-mobile]');
+
+      const syncMobileThemeIcons = (isDark: boolean) => {
+        mobileThemeBtn?.setAttribute('aria-pressed', String(isDark));
+        moonMobile?.classList.toggle('hidden', isDark);
+        sunMobile?.classList.toggle('hidden', !isDark);
+      };
+
+      const applyTheme = (isDark: boolean) => {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeBtn?.setAttribute('aria-pressed', String(isDark));
+        themeBtn?.setAttribute('aria-label', isDark ? 'Activar modo claro' : 'Activar modo oscuro');
+        moonIcon?.classList.toggle('hidden', isDark);
+        sunIcon?.classList.toggle('hidden', !isDark);
+        syncMobileThemeIcons(isDark);
+        try {
+          localStorage.setItem('cv-theme', isDark ? 'dark' : 'light');
+        } catch {}
+      };
+
+      let initialDark = false;
+      try {
+        initialDark = localStorage.getItem('cv-theme') === 'dark';
+      } catch {}
+      applyTheme(initialDark);
+
+      themeBtn?.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      mobileThemeBtn?.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      // Menú hamburguesa en móvil
+      const setMobileDrawer = (open: boolean) => {
+        mobileDrawer?.classList.toggle('hidden', !open);
+        mobileMenuBtn?.setAttribute('aria-expanded', String(open));
+      };
+
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isOpen = !mobileDrawer?.classList.contains('hidden');
+        setMobileDrawer(!isOpen);
+      });
+
+      document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+        link.addEventListener('click', () => setMobileDrawer(false));
+      });
+
+      // Preparación de impresión / PDF
+      const preparePrint = () => {
+        document.querySelectorAll('.reveal-block').forEach((el) => {
+          el.classList.add('is-visible');
+        });
+        document.querySelectorAll('details').forEach((el) => {
+          el.setAttribute('open', '');
+        });
+      };
+
+      window.addEventListener('beforeprint', preparePrint);
+
+      const printBtn = document.getElementById('export-pdf-btn');
+      const mobilePrintBtn = document.getElementById('export-pdf-btn-mobile');
+
+      printBtn?.addEventListener('click', () => {
+        preparePrint();
+        window.print();
+      });
+
+      mobilePrintBtn?.addEventListener('click', () => {
+        setMobileDrawer(false);
+        preparePrint();
+        window.print();
+      });
+    </script>
+  </body>
 </html>
