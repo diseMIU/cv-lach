@@ -367,72 +367,79 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
             </p>
           </div>
 
-          <!-- Columna derecha: Avatar + cita en pastilla -->
-          <div class="lg:col-span-6 min-w-0 flex flex-col justify-center">
-            <div class="relative flex flex-col items-stretch gap-4 sm:flex-row sm:items-stretch sm:gap-5 max-w-full">
-              <!-- Avatar + sello Iso con sombra suave -->
-              <div class="relative z-20 w-full max-w-[240px] aspect-square mx-auto sm:mx-0 sm:max-w-none sm:aspect-auto sm:w-44 md:w-48 shrink-0">
-                <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#121110]/20 blur-[2px] pointer-events-none"></div>
-                <div class="relative w-full h-full border-2 border-[#121110] bg-[#ECEAE4] overflow-hidden">
-                  <img
-                    src="/avatar.jpg"
-                    alt="Retrato de Luciano A. Chiesa"
-                    loading="eager"
-                    decoding="sync"
-                    class="w-full h-full object-cover object-[50%_12%]"
-                  />
-                </div>
+<!-- Avatar + cita en pastilla -->
+<div class="lg:col-span-6 min-w-0 flex flex-col justify-center">
+  <div class="relative flex flex-row items-stretch gap-3 sm:gap-5 max-w-full">
+    <!-- Avatar + sello Iso adaptado al alto de la caja de quote en mobile -->
+    <div class="relative z-20 w-28 sm:w-44 md:w-48 shrink-0 flex">
+      <div class="absolute inset-0 translate-x-1 translate-y-1 sm:translate-x-1.5 sm:translate-y-1.5 bg-[#121110]/20 blur-[2px] pointer-events-none"></div>
+      <div class="relative w-full h-full min-h-[168px] border-2 border-[#121110] bg-[#ECEAE4] overflow-hidden">
+        <img
+          src="/avatar-mobile.png"
+          alt="Retrato de Luciano A. Chiesa para móvil"
+          loading="eager"
+          decoding="sync"
+          class="block sm:hidden print:hidden w-full h-full object-cover object-[50%_15%]"
+        />
+        <img
+          src="/avatar.jpg"
+          alt="Retrato de Luciano A. Chiesa"
+          loading="eager"
+          decoding="sync"
+          class="hidden sm:block print:block w-full h-full object-cover object-[50%_12%]"
+        />
+      </div>
 
-                <!-- Isotipo cuadrado integrado en la esquina superior del retrato -->
-                <div class="absolute -top-3 -right-3 z-30 w-10 h-10 sm:w-11 sm:h-11 border-2 border-[#121110] bg-[var(--bg-page)] p-1 shadow-[2px_2px_0px_rgba(18,17,16,0.35)]">
-                  <img
-                    src="/LACh-Iso-light.svg"
-                    alt="Isotipo L▲Ch"
-                    class="asset-light w-full h-full object-contain"
-                  />
-                  <img
-                    src="/LACh-Iso-dark.svg"
-                    alt="Isotipo L▲Ch"
-                    class="asset-dark w-full h-full object-contain"
-                  />
-                </div>
-              </div>
+      <!-- Isotipo cuadrado integrado en la esquina superior del retrato -->
+      <div class="absolute -top-2.5 -right-2.5 sm:-top-3 sm:-right-3 z-30 w-8 h-8 sm:w-11 sm:h-11 border-2 border-[#121110] bg-[var(--bg-page)] p-1 shadow-[2px_2px_0px_rgba(18,17,16,0.35)]">
+        <img
+          src="/LACh-Iso-light.svg"
+          alt="Isotipo L▲Ch"
+          class="asset-light w-full h-full object-contain"
+        />
+        <img
+          src="/LACh-Iso-dark.svg"
+          alt="Isotipo L▲Ch"
+          class="asset-dark w-full h-full object-contain"
+        />
+      </div>
+    </div>
 
-              <!-- Pastilla naranja-amarillenta con altura mínima garantizada en mobile y sin viudas -->
-              <div class="relative z-10 w-full min-w-0 min-h-[168px] sm:min-h-0 sm:flex-1 border-2 border-[var(--border-hard)] bg-[var(--accent-amber)] text-[var(--accent-ink)] p-4 flex flex-col justify-between">
-                <div class="flex items-start gap-2.5 min-w-0">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    class="w-5 h-5 fill-current shrink-0 mt-0.5 opacity-85"
-                  >
-                    <path d="M6.5 6C4.57 6 3 7.57 3 9.5V14h4.5v4H3v1.5C3 20.33 3.67 21 4.5 21h3C8.88 21 10 19.88 10 18.5V9.5C10 7.57 8.43 6 6.5 6Zm11 0C15.57 6 14 7.57 14 9.5V14h4.5v4H14v1.5c0 .83.67 1.5 1.5 1.5h3c1.38 0 2.5-1.12 2.5-2.5V9.5C21 7.57 19.43 6 17.5 6Z" />
-                  </svg>
+    <!-- Pastilla naranja-amarillenta: define el alto que acompaña el avatar -->
+    <div class="relative z-10 flex-1 min-w-0 min-h-[168px] border-2 border-[var(--border-hard)] bg-[var(--accent-amber)] text-[var(--accent-ink)] p-3 sm:p-4 flex flex-col justify-between">
+      <div class="flex items-start gap-2 sm:gap-2.5 min-w-0">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0 mt-0.5 opacity-85"
+        >
+          <path d="M6.5 6C4.57 6 3 7.57 3 9.5V14h4.5v4H3v1.5C3 20.33 3.67 21 4.5 21h3C8.88 21 10 19.88 10 18.5V9.5C10 7.57 8.43 6 6.5 6Zm11 0C15.57 6 14 7.57 14 9.5V14h4.5v4H14v1.5c0 .83.67 1.5 1.5 1.5h3c1.38 0 2.5-1.12 2.5-2.5V9.5C21 7.57 19.43 6 17.5 6Z" />
+        </svg>
 
-                  <blockquote class="italic text-xs sm:text-[13.5px] font-semibold leading-relaxed sm:leading-[1.68] text-pretty min-w-0">
-                    <span class="bg-[var(--accent)] text-[var(--accent-ink)] px-1 py-0.5 box-decoration-clone"> Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al&nbsp;'error'. </span>
-                  </blockquote>
-                </div>
+        <blockquote class="italic text-[11px] sm:text-[13.5px] font-semibold leading-snug sm:leading-[1.68] text-pretty min-w-0">
+          <span class="bg-[var(--accent)] text-[var(--accent-ink)] px-1 py-0.5 box-decoration-clone"> Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al&nbsp;'error'. </span>
+        </blockquote>
+      </div>
 
-                <div class="mt-3 pt-2.5 border-t-2 border-[#121110] flex items-center justify-between gap-2">
-                  <a
-                    href="#experiencia"
-                    class="text-[11px] sm:text-xs font-black uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1.5 whitespace-nowrap"
-                  >
-                    <span>VER EXPERIENCIA</span>
-                    <span class="inline-flex items-center justify-center w-4 h-4 bg-[#121110] text-[var(--accent)] text-[10px] leading-none shrink-0">
-                      ↗
-                    </span>
-                  </a>
+      <div class="mt-2.5 pt-2 border-t-2 border-[#121110] flex items-center justify-between gap-2">
+        <a
+          href="#experiencia"
+          class="text-[10px] sm:text-xs font-black uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1 whitespace-nowrap"
+        >
+          <span>VER EXPERIENCIA</span>
+          <span class="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#121110] text-[var(--accent)] text-[9px] sm:text-[10px] leading-none shrink-0">
+            ↗
+          </span>
+        </a>
 
-                  <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider opacity-80 whitespace-nowrap">
-                    PORTFOLIO / CV
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <span class="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider opacity-80 whitespace-nowrap">
+          PORTFOLIO / CV
+        </span>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
 
         <!-- Franja gris transparente: métricas + Portafolios Behance + LinkedIn -->
         <div class="hero-meta-band mt-6 sm:mt-8 p-4 sm:p-5 flex flex-col items-center text-center gap-4 max-w-full">
