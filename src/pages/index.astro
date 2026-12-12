@@ -295,11 +295,11 @@ import { cvData } from '../data/cv';
       </div>
     </header>
 
-    <!-- Contenedor principal -->
-    <div id="top" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-20 pb-8 md:pt-24 md:pb-12">
+<!-- Contenedor principal -->
+    <div id="top" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-4 pt-20 pb-8 md:pt-24 md:pb-12">
 
       <!-- Hero constructivista -->
-      <section class="relative border-2 border-[var(--border-hard)] bg-[var(--bg-surface)] p-4 sm:p-6 md:p-8 overflow-hidden">
+      <section class="relative border-2 border-[#A8A69E] dark:border-[#4A4844] bg-[var(--bg-surface)] p-4 sm:p-6 md:p-8 overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--ink-soft)] mb-5 sm:mb-6">
           <span>RESISTENCIA / CORRIENTES · NEA, ARGENTINA</span>
         </div>
@@ -433,7 +433,7 @@ import { cvData } from '../data/cv';
         </div>
       </section>
 
-      <!-- Grilla constructivista principal -->
+<!-- Grilla constructivista principal -->
       <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Columna izquierda: #skills, educación y contacto -->
@@ -458,7 +458,7 @@ import { cvData } from '../data/cv';
             </ul>
           </section>
 
-<section class="border-2 border-[var(--border-hard)] bg-[var(--bg-muted)] p-5 sm:p-6 reveal-block">
+          <section class="border-2 border-[var(--border-hard)] bg-[var(--bg-muted)] p-5 sm:p-6 reveal-block">
             <h2 class="bg-[var(--ink-main)] text-[var(--bg-page)] text-xs font-black tracking-[0.2em] uppercase px-3 py-1.5 mb-4 inline-block">
               Educación
             </h2>
@@ -474,32 +474,6 @@ import { cvData } from '../data/cv';
                   <p class="text-xs text-[var(--ink-soft)]">{edu.institucion}</p>
                 </div>
               ))}
-            </div>
-          </section>
-
-          <section
-            id="contacto"
-            class="break-inside-avoid print:break-inside-avoid border-2 border-[var(--border-hard)] bg-[var(--card-invert-bg)] text-[var(--card-invert-ink)] p-5 sm:p-6 reveal-block scroll-mt-20"
-          >
-            <h2 class="text-xs font-black tracking-[0.2em] uppercase text-[var(--accent)] mb-3">
-              Contacto
-            </h2>
-            <div class="space-y-2 text-sm">
-              <p class="font-mono">
-                <a
-                  href={`https://wa.me/${cvData.contacto.telefono.replace(/\D/g, '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="underline underline-offset-4 hover:text-[var(--accent)]"
-                >
-                  {cvData.contacto.telefono}
-                </a>
-              </p>
-              <p>
-                <a href={`mailto:${cvData.contacto.email}`} class="underline underline-offset-4 hover:text-[var(--accent)] break-all">
-                  {cvData.contacto.email}
-                </a>
-              </p>
             </div>
           </section>
         </aside>

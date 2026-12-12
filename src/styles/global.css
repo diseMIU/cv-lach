@@ -41,12 +41,17 @@ html.dark .asset-dark {
 }
 
 @layer components {
-  .grid-guide {
+.grid-guide {
     position: fixed;
     top: 0;
     bottom: 0;
     width: 1px;
-    background-color: rgba(128, 128, 124, 0.14);
+    background-color: rgba(128, 128, 124, 0.07);
+    pointer-events: none;
+  }
+
+  html.dark .grid-guide {
+    background-color: rgba(200, 198, 192, 0.06);
   }
 
   .reg-cross {
