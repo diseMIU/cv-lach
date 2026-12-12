@@ -2,6 +2,11 @@
 import '../styles/global.css';
 import ConstructivistMarks from '../components/ConstructivistMarks.astro';
 import { cvData } from '../data/cv';
+
+const emailContacto = (cvData as any).email || 'lucianoachiesa@gmail.com';
+const telefonoRaw = String((cvData as any).whatsapp || (cvData as any).telefono || '5493624000000').replace(/\D/g, '');
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailContacto)}&su=${encodeURIComponent('Consulta por proyecto — Branding & Web')}&body=${encodeURIComponent('Hola Luciano, vi tu CV/Portfolio y me gustaría conversar sobre un proyecto.')}`;
+const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hola Luciano, vi tu CV/Portfolio y me gustaría consultarte por un proyecto.')}`;
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -26,112 +31,133 @@ import { cvData } from '../data/cv';
   </head>
   <body class="bg-[var(--bg-page)] text-[var(--ink-main)] font-sans antialiased overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--accent-ink)] transition-colors duration-200">
     <!-- Presentación inicial más pausada (fundido Iso -> Logo horizontal) -->
-<div
-  id="intro-splash"
-  class="fixed inset-0 z-50 bg-[var(--bg-page)] text-[var(--ink-main)] flex flex-col items-center justify-between py-10 px-6 no-print"
-  aria-label="Presentación L▲Ch"
->
-  <div class="w-full max-w-md flex justify-end">
-    <button
-      type="button"
-      id="skip-splash-btn"
-      class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 border border-[var(--border-hard)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
-    >
-      Saltar ↗
-    </button>
-  </div>
-
-<!-- Escenario central centrado en ambos ejes -->
-  <div
-    id="splash-stage"
-    class="w-full max-w-md mx-auto my-auto grid place-items-center text-center"
-  >
-    <!-- Fase 1: Isotipo cuadrado + heading inicial -->
-    <div id="splash-iso-stage" class="w-full flex flex-col items-center justify-center opacity-100 scale-100">
-      <img
-        src="/LACh-Iso-light.png"
-        alt="Isotipo L▲Ch"
-        class="asset-light block mx-auto w-44 h-44 sm:w-52 sm:h-52 object-contain"
-      />
-      <img
-        src="/LACh-Iso-dark.png"
-        alt="Isotipo L▲Ch"
-        class="asset-dark block mx-auto w-44 h-44 sm:w-52 sm:h-52 object-contain"
-      />
-
-      <div class="mt-6 w-full flex flex-col items-center justify-center">
-        <img
-          src="/LACh-heading-light.png"
-          alt="Luciano A. Chiesa — Branding & Web Designer"
-          class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
-        />
-        <img
-          src="/LACh-heading-dark.png"
-          alt="Luciano A. Chiesa — Branding & Web Designer"
-          class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
-        />
-      </div>
-    </div>
-
-    <!-- Fase 2: Logo horizontal + heading emparejados -->
     <div
-      id="splash-logo-stage"
-      class="w-full flex flex-col items-center justify-center opacity-0 scale-95 pointer-events-none"
+      id="intro-splash"
+      class="fixed inset-0 z-50 bg-[var(--bg-page)] text-[var(--ink-main)] flex flex-col items-center justify-between py-10 px-6 no-print"
+      aria-label="Presentación L▲Ch"
     >
-      <img
-        src="/LACh-logo-light.png"
-        alt="Logo L▲Ch"
-        class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
-      />
-      <img
-        src="/LACh-logo-dark.png"
-        alt="Logo L▲Ch"
-        class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
-      />
-
-      <div class="mt-6 w-full flex flex-col items-center justify-center">
-        <img
-          src="/LACh-heading-light.png"
-          alt="Luciano A. Chiesa — Branding & Web Designer"
-          class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
-        />
-        <img
-          src="/LACh-heading-dark.png"
-          alt="Luciano A. Chiesa — Branding & Web Designer"
-          class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
-        />
+      <div class="w-full max-w-md flex justify-end">
+        <button
+          type="button"
+          id="skip-splash-btn"
+          class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 border border-[var(--border-hard)] bg-[var(--bg-surface)] text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
+        >
+          Saltar ↗
+        </button>
       </div>
-    </div>
-  </div>
 
-  <!-- Pie de presentación -->
-  <a href="#" class="font-mono text-xs sm:text-sm tracking-wider text-[var(--ink-main)] hover:underline">
-    www.lach.com.ar
-  </a>
-</div>
+      <!-- Escenario central centrado en ambos ejes -->
+      <div
+        id="splash-stage"
+        class="w-full max-w-md mx-auto my-auto grid place-items-center text-center"
+      >
+        <!-- Fase 1: Isotipo cuadrado + heading inicial -->
+        <div id="splash-iso-stage" class="w-full flex flex-col items-center justify-center opacity-100 scale-100">
+          <img
+            src="/LACh-Iso-light.svg"
+            alt="Isotipo L▲Ch"
+            class="asset-light block mx-auto w-44 h-44 sm:w-52 sm:h-52 object-contain"
+          />
+          <img
+            src="/LACh-Iso-dark.svg"
+            alt="Isotipo L▲Ch"
+            class="asset-dark block mx-auto w-44 h-44 sm:w-52 sm:h-52 object-contain"
+          />
+
+          <div class="mt-6 w-full flex flex-col items-center justify-center">
+            <img
+              src="/LACh-heading-light.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
+            />
+            <img
+              src="/LACh-heading-dark.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- Fase 2: Logo horizontal + heading emparejados -->
+        <div
+          id="splash-logo-stage"
+          class="w-full flex flex-col items-center justify-center opacity-0 scale-95 pointer-events-none"
+        >
+          <img
+            src="/LACh-logo-light.svg"
+            alt="Logo L▲Ch"
+            class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
+          />
+          <img
+            src="/LACh-logo-dark.svg"
+            alt="Logo L▲Ch"
+            class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
+          />
+
+          <div class="mt-6 w-full flex flex-col items-center justify-center">
+            <img
+              src="/LACh-heading-light.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-light block mx-auto w-64 sm:w-72 h-auto object-contain"
+            />
+            <img
+              src="/LACh-heading-dark.png"
+              alt="Luciano A. Chiesa — Branding & Web Designer"
+              class="asset-dark block mx-auto w-64 sm:w-72 h-auto object-contain"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie de presentación -->
+      <a href="#" class="font-mono text-xs sm:text-sm tracking-wider text-[var(--ink-main)] hover:underline">
+        www.lach.com.ar
+      </a>
+    </div>
 
     <ConstructivistMarks />
 
-    <!-- Nav fijo: logo horizontal L▲Ch + menú hamburguesa en mobile -->
-    <header class="nav-fixed no-print">
-      <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
+    <!-- Nav fijo integrado: Logo horizontal arriba -> Isotipo cuadrado al scrollear -->
+    <header id="main-navbar" class="nav-fixed no-print">
+      <div class="max-w-[1120px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
         <a
           href="#top"
-          class="px-2 sm:px-3 py-1.5 flex items-center shrink-0 transition-transform duration-200 ease-out hover:scale-[1.04] active:scale-[0.98]"
+          class="px-1 sm:px-2 py-1 flex items-center shrink-0 transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-[0.98]"
           aria-label="Inicio L▲Ch"
         >
-          <img
-            src="/LACh-logo-light.png"
-            alt="Logo horizontal L▲Ch"
-            decoding="sync"
-            class="asset-light h-7 sm:h-9 w-auto object-contain"
-          />
-          <img
-            src="/LACh-logo-dark.png"
-            alt="Logo horizontal L▲Ch"
-            decoding="sync"
-            class="asset-dark h-7 sm:h-9 w-auto object-contain"
-          />
+          <span class="nav-brand-stack">
+            <!-- Estado inicial (top): Logo horizontal -->
+            <span class="nav-brand-logo flex items-center">
+              <img
+                src="/LACh-logo-light.svg"
+                alt="Logo horizontal L▲Ch"
+                decoding="sync"
+                class="asset-light h-9 sm:h-11 md:h-12 w-auto object-contain"
+              />
+              <img
+                src="/LACh-logo-dark.svg"
+                alt="Logo horizontal L▲Ch"
+                decoding="sync"
+                class="asset-dark h-9 sm:h-11 md:h-12 w-auto object-contain"
+              />
+            </span>
+
+            <!-- Estado al scrollear: Isotipo cuadrado -->
+            <span class="nav-brand-iso flex items-center">
+              <img
+                src="/LACh-Iso-light.svg"
+                alt="Isotipo L▲Ch"
+                decoding="sync"
+                class="asset-light h-10 sm:h-11 md:h-12 w-auto object-contain"
+              />
+              <img
+                src="/LACh-Iso-dark.svg"
+                alt="Isotipo L▲Ch"
+                decoding="sync"
+                class="asset-dark h-10 sm:h-11 md:h-12 w-auto object-contain"
+              />
+            </span>
+          </span>
         </a>
 
         <!-- Navegación centrada en el medio en escritorio (md+) -->
@@ -139,17 +165,17 @@ import { cvData } from '../data/cv';
           aria-label="Navegación principal"
           class="hidden md:flex md:flex-1 items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
         >
-          <a href="#skills" class="nav-box px-3 py-2">Skills / Exp.</a>
-          <a href="#contacto" class="nav-box px-3 py-2">Contacto</a>
+          <a href="#skills" class="nav-box px-3.5 py-2">Skills / Exp.</a>
+          <a href="#contacto" class="nav-box px-3.5 py-2">Contacto</a>
         </nav>
 
         <!-- Acciones derechas en escritorio (md+) -->
         <div class="hidden md:flex items-center gap-2 shrink-0">
-          <!-- Un solo botón compuesto con 2 enlaces de Behance -->
+          <!-- Redes neutras en reposo; color oficial solo al hacer hover -->
           <div
             role="group"
-            aria-label="Portafolios en Behance"
-            class="inline-flex items-stretch border-2 border-[var(--border-hard)] bg-[var(--bg-surface)]"
+            aria-label="Portafolios en Behance y LinkedIn"
+            class="inline-flex items-stretch border-[1.5px] border-[var(--border-hard)]/65 bg-[var(--bg-page)]"
           >
             <a
               href="https://www.behance.net/LACh_"
@@ -157,7 +183,7 @@ import { cvData } from '../data/cv';
               rel="noopener noreferrer"
               title="Behance L▲Ch (www.behance.net/LACh_)"
               aria-label="Abrir portafolio Behance LACh_"
-              class="p-2 inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors"
+              class="p-2 inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[#1769FF] hover:text-white transition-colors"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
                 <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
@@ -170,7 +196,7 @@ import { cvData } from '../data/cv';
               rel="noopener noreferrer"
               title="Behance MiPorfolio (www.behance.net/MiPortfolio)"
               aria-label="Abrir portafolio Behance MiPorfolio"
-              class="p-2 border-l-2 border-[var(--border-hard)] inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[var(--accent-amber)] hover:text-[var(--accent-ink)] transition-colors"
+              class="p-2 border-l-[1.5px] border-[var(--border-hard)]/65 inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[var(--accent-amber)] hover:text-[var(--accent-ink)] transition-colors"
             >
               <span class="inline-flex items-center justify-center w-4 h-4 rounded-[2px] border border-current">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3 fill-current shrink-0">
@@ -178,16 +204,27 @@ import { cvData } from '../data/cv';
                 </svg>
               </span>
             </a>
+
+            <a
+              href="https://www.linkedin.com/in/lucianoachiesa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LinkedIn Luciano A. Chiesa"
+              aria-label="Abrir perfil de LinkedIn"
+              class="px-2.5 border-l-[1.5px] border-[var(--border-hard)]/65 inline-flex items-center justify-center text-xs font-black tracking-tight text-[var(--ink-main)] hover:bg-[#0A66C2] hover:text-white transition-colors"
+            >
+              In
+            </a>
           </div>
 
-          <!-- Luna / Sol invertida para diferenciar del bloque Behance -->
+          <!-- Luna / Sol invertida para diferenciar del bloque redes -->
           <button
             type="button"
             id="theme-toggle-btn"
             aria-pressed="false"
             aria-label="Cambiar tema claro u oscuro"
             title="Cambiar tema claro / oscuro"
-            class="p-2 border-2 border-[var(--border-hard)] bg-[var(--ink-main)] text-[var(--bg-page)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] inline-flex items-center justify-center transition-colors cursor-pointer"
+            class="p-2 border-[1.5px] border-[var(--border-hard)] bg-[var(--ink-main)] text-[var(--bg-page)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] inline-flex items-center justify-center transition-colors cursor-pointer"
           >
             <svg data-icon-moon aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
@@ -201,7 +238,7 @@ import { cvData } from '../data/cv';
           <button
             type="button"
             id="export-pdf-btn"
-            class="px-3.5 py-2 text-xs font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-2 border-[#121110] hover:opacity-90 active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+            class="px-3.5 py-2 text-xs font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-[1.5px] border-[#121110] hover:opacity-90 active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
           >
             PDF ↗
           </button>
@@ -212,7 +249,7 @@ import { cvData } from '../data/cv';
           <button
             type="button"
             id="export-pdf-btn-mobile"
-            class="px-2.5 py-2 text-[11px] font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-2 border-[#121110] cursor-pointer"
+            class="px-2.5 py-2 text-[11px] font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-[1.5px] border-[#121110] cursor-pointer"
           >
             PDF ↗
           </button>
@@ -245,15 +282,15 @@ import { cvData } from '../data/cv';
         <div class="pt-3 border-t border-[var(--border-hard)]/20 flex items-center justify-between gap-2">
           <div
             role="group"
-            aria-label="Portafolios en Behance"
-            class="inline-flex items-stretch border-2 border-[var(--border-hard)] bg-[var(--bg-surface)]"
+            aria-label="Portafolios en Behance y LinkedIn"
+            class="inline-flex items-stretch border-[1.5px] border-[var(--border-hard)]/65 bg-[var(--bg-page)]"
           >
             <a
               href="https://www.behance.net/LACh_"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir portafolio Behance LACh_"
-              class="p-2 inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] transition-colors"
+              class="p-2 inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[#1769FF] hover:text-white transition-colors"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
                 <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
@@ -265,13 +302,23 @@ import { cvData } from '../data/cv';
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir portafolio Behance MiPorfolio"
-              class="p-2 border-l-2 border-[var(--border-hard)] inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[var(--accent-amber)] hover:text-[var(--accent-ink)] transition-colors"
+              class="p-2 border-l-[1.5px] border-[var(--border-hard)]/65 inline-flex items-center justify-center text-[var(--ink-main)] hover:bg-[var(--accent-amber)] hover:text-[var(--accent-ink)] transition-colors"
             >
               <span class="inline-flex items-center justify-center w-4 h-4 rounded-[2px] border border-current">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3 fill-current shrink-0">
                   <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
                 </svg>
               </span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/lucianoachiesa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir perfil de LinkedIn"
+              class="px-2.5 border-l-[1.5px] border-[var(--border-hard)]/65 inline-flex items-center justify-center text-xs font-black tracking-tight text-[var(--ink-main)] hover:bg-[#0A66C2] hover:text-white transition-colors"
+            >
+              In
             </a>
           </div>
 
@@ -280,7 +327,7 @@ import { cvData } from '../data/cv';
             id="theme-toggle-btn-mobile"
             aria-pressed="false"
             aria-label="Cambiar tema claro u oscuro"
-            class="px-3 py-2 text-xs font-mono font-bold uppercase border-2 border-[var(--border-hard)] bg-[var(--ink-main)] text-[var(--bg-page)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+            class="px-3 py-2 text-xs font-mono font-bold uppercase border-[1.5px] border-[var(--border-hard)] bg-[var(--ink-main)] text-[var(--bg-page)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] inline-flex items-center gap-2 transition-colors cursor-pointer"
           >
             <svg data-icon-moon-mobile aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
@@ -295,33 +342,40 @@ import { cvData } from '../data/cv';
       </div>
     </header>
 
-<!-- Contenedor principal -->
-    <div id="top" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-4 pt-20 pb-8 md:pt-24 md:pb-12">
+    <!-- Contenedor principal -->
+    <div id="top" class="relative z-10 max-w-[1120px] mx-auto px-3 sm:px-6 pt-20 pb-8 md:pt-24 md:pb-12">
 
-      <!-- Hero constructivista -->
-      <section class="relative border-2 border-[#A8A69E] dark:border-[#4A4844] bg-[var(--bg-surface)] p-4 sm:p-6 md:p-8 overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--ink-soft)] mb-5 sm:mb-6">
+      <!-- Hero constructivista con borde adaptado al contorno exterior -->
+      <section class="relative hero-edge-frame bg-[var(--bg-surface)] p-4 sm:p-6 md:p-8 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--ink-soft)] mb-4 sm:mb-6">
           <span>RESISTENCIA / CORRIENTES · NEA, ARGENTINA</span>
         </div>
 
         <!-- Fila principal del Hero: Titulado (6 cols) + Avatar y Cita en pastilla (6 cols) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-          <!-- Columna izquierda: Titulado -->
-          <div class="lg:col-span-6">
-          <span class="badge-available-blink inline-block border-2 border-[var(--border-hard)] text-[10px] sm:text-[11px] font-black tracking-[0.18em] uppercase px-2.5 py-1 mb-3 sm:mb-4">
-            DISPONIBLE PARA PROYECTO
-          </span>
-            <h1 class="text-3xl sm:text-5xl xl:text-[3.75rem] font-black uppercase tracking-tight leading-[0.95] break-words">
-              <span class="block text-[var(--ink-main)]">{cvData.nombre}</span>
-              <span class="block hero-outline-text mt-1.5">{cvData.subtitulo}</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Columna izquierda: 2 líneas equilibradas en desktop y proporción limpia en mobile -->
+          <div class="lg:col-span-6 flex flex-col justify-center">
+            <span class="badge-available-blink inline-block w-fit border-2 border-[var(--border-hard)] text-[10px] sm:text-[11px] font-black tracking-[0.18em] uppercase px-2.5 py-1 mb-3 sm:mb-4">
+              DISPONIBLE PARA PROYECTO
+            </span>
+            <h1 class="uppercase tracking-tight">
+              <span class="block text-[1.5rem] sm:text-[2.35rem] xl:text-[2.7rem] font-black leading-[1.02] text-[var(--ink-main)] lg:whitespace-nowrap">
+                {cvData.nombre}
+              </span>
+              <span class="block hero-outline-text text-[1.15rem] sm:text-[1.6rem] xl:text-[1.85rem] mt-1.5 lg:whitespace-nowrap">
+                BRANDING &amp; WEB DESIGNER
+              </span>
             </h1>
+            <p class="mt-3 text-xs sm:text-sm text-[var(--ink-soft)] max-w-md leading-relaxed">
+              Identidad visual, sistemas editoriales y sitios web enfocados en claridad, carácter y&nbsp;conversión.
+            </p>
           </div>
 
-<!-- Columna derecha: Avatar + cita en pastilla alineados al lado del titulado -->
-          <div class="lg:col-span-6 flex flex-col justify-end pt-2 lg:pt-8">
-            <div class="relative flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-5">
-              <!-- Avatar + sello Iso con sombra suave -->
-              <div class="relative z-20 w-full max-w-[190px] aspect-square sm:w-40 sm:h-40 shrink-0">
+          <!-- Columna derecha: Avatar + cita en pastilla -->
+          <div class="lg:col-span-6 flex flex-col justify-center">
+            <div class="relative flex flex-col items-stretch gap-4 sm:flex-row sm:items-stretch sm:gap-5">
+              <!-- Avatar + sello Iso con sombra suave (grande en mobile, adaptado a la altura en sm+) -->
+              <div class="relative z-20 w-full max-w-[260px] aspect-square mx-auto sm:mx-0 sm:max-w-none sm:aspect-auto sm:w-44 md:w-48 shrink-0">
                 <div class="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#121110]/20 blur-[2px] pointer-events-none"></div>
                 <div class="relative w-full h-full border-2 border-[#121110] bg-[#ECEAE4] overflow-hidden">
                   <img
@@ -329,27 +383,27 @@ import { cvData } from '../data/cv';
                     alt="Retrato de Luciano A. Chiesa"
                     loading="eager"
                     decoding="sync"
-                    class="w-full h-full object-cover object-[50%_10%]"
+                    class="w-full h-full object-cover object-[50%_12%]"
                   />
                 </div>
 
                 <!-- Isotipo cuadrado integrado en la esquina superior del retrato -->
                 <div class="absolute -top-3 -right-3 z-30 w-10 h-10 sm:w-11 sm:h-11 border-2 border-[#121110] bg-[var(--bg-page)] p-1 shadow-[2px_2px_0px_rgba(18,17,16,0.35)]">
                   <img
-                    src="/LACh-Iso-light.png"
+                    src="/LACh-Iso-light.svg"
                     alt="Isotipo L▲Ch"
                     class="asset-light w-full h-full object-contain"
                   />
                   <img
-                    src="/LACh-Iso-dark.png"
+                    src="/LACh-Iso-dark.svg"
                     alt="Isotipo L▲Ch"
                     class="asset-dark w-full h-full object-contain"
                   />
                 </div>
               </div>
 
-              <!-- Pastilla naranja-amarillenta con ícono de comillas y cita en cursiva -->
-              <div class="relative z-10 w-full min-h-[274px] sm:min-h-0 sm:flex-1 border-2 border-[var(--border-hard)] bg-[var(--accent-amber)] text-[var(--accent-ink)] p-4 flex flex-col justify-between">
+              <!-- Pastilla naranja-amarillenta con altura mínima garantizada en mobile y sin viudas -->
+              <div class="relative z-10 w-full min-h-[168px] sm:min-h-0 sm:flex-1 border-2 border-[var(--border-hard)] bg-[var(--accent-amber)] text-[var(--accent-ink)] p-4 flex flex-col justify-between">
                 <div class="flex items-start gap-2.5">
                   <svg
                     aria-hidden="true"
@@ -359,12 +413,12 @@ import { cvData } from '../data/cv';
                     <path d="M6.5 6C4.57 6 3 7.57 3 9.5V14h4.5v4H3v1.5C3 20.33 3.67 21 4.5 21h3C8.88 21 10 19.88 10 18.5V9.5C10 7.57 8.43 6 6.5 6Zm11 0C15.57 6 14 7.57 14 9.5V14h4.5v4H14v1.5c0 .83.67 1.5 1.5 1.5h3c1.38 0 2.5-1.12 2.5-2.5V9.5C21 7.57 19.43 6 17.5 6Z" />
                   </svg>
 
-                  <blockquote class="italic text-xs sm:text-[13.5px] font-semibold leading-relaxed sm:leading-[1.7]">
-                    <span class="bg-[var(--accent)] text-[var(--accent-ink)] px-1 py-0.5 box-decoration-clone"> Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al 'error'. </span>
+                  <blockquote class="italic text-xs sm:text-[13.5px] font-semibold leading-relaxed sm:leading-[1.68] text-pretty">
+                    <span class="bg-[var(--accent)] text-[var(--accent-ink)] px-1 py-0.5 box-decoration-clone"> Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al&nbsp;'error'. </span>
                   </blockquote>
                 </div>
 
-                <div class="mt-3 pt-2.5 border-t-2 border-[#121110] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="mt-3 pt-2.5 border-t-2 border-[#121110] flex items-center justify-between gap-2">
                   <a
                     href="#experiencia"
                     class="text-[11px] sm:text-xs font-black uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1.5 whitespace-nowrap"
@@ -384,8 +438,8 @@ import { cvData } from '../data/cv';
           </div>
         </div>
 
-        <!-- Barra inferior de métricas + Portafolios Behance centrados respecto a la página -->
-        <div class="mt-6 sm:mt-8 pt-4 border-t border-[var(--border-hard)]/25 flex flex-col items-center text-center gap-4">
+        <!-- Franja gris transparente: métricas + Portafolios Behance + LinkedIn -->
+        <div class="hero-meta-band mt-6 sm:mt-8 p-4 sm:p-5 flex flex-col items-center text-center gap-4">
           <div class="w-full max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
               <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">+15</p>
@@ -401,16 +455,18 @@ import { cvData } from '../data/cv';
             </div>
           </div>
 
-          <div class="w-full max-w-3xl mx-auto pt-3 border-t border-[var(--border-hard)]/20 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-mono">
+          <div class="w-full max-w-3xl mx-auto pt-3 border-t border-[var(--border-hard)]/15 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-mono">
             <a
               href="https://www.behance.net/LACh_"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors"
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
-                <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
-              </svg>
+              <span class="inline-flex items-center justify-center w-5 h-5 bg-[#1769FF] text-white shrink-0">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current">
+                  <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
+                </svg>
+              </span>
               <span>www.behance.net/LACh_</span>
             </a>
 
@@ -429,17 +485,29 @@ import { cvData } from '../data/cv';
               </span>
               <span>www.behance.net/MiPorfolio</span>
             </a>
+
+            <span aria-hidden="true" class="text-[var(--ink-soft)] font-bold">|</span>
+
+            <a
+              href="https://www.linkedin.com/in/lucianoachiesa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors"
+            >
+              <span class="px-1 bg-[var(--accent)] text-[var(--accent-ink)] font-sans font-black text-[11px] border border-[#121110]">In</span>
+              <span>linkedin.com/in/lucianoachiesa</span>
+            </a>
           </div>
         </div>
       </section>
 
-<!-- Grilla constructivista principal -->
+      <!-- Grilla constructivista principal -->
       <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- Columna izquierda: #skills, educación y contacto -->
+        <!-- Columna izquierda: #skills y educación -->
         <aside id="skills" class="lg:col-span-4 space-y-6 scroll-mt-20">
-          <section class="border-2 border-[var(--border-hard)] bg-[var(--bg-surface)] p-5 sm:p-6 reveal-block">
-            <div class="flex items-center justify-between border-b-2 border-[var(--border-hard)] pb-2 mb-4">
+          <section class="panel-soft-border bg-[var(--bg-surface)] p-5 sm:p-6 reveal-block">
+            <div class="flex items-center justify-between border-b border-[var(--border-hard)]/25 pb-2 mb-4">
               <h2 class="text-xs font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Skills</h2>
               <span class="w-3 h-3 bg-[var(--accent)] border border-[#121110] inline-block"></span>
             </div>
@@ -450,24 +518,24 @@ import { cvData } from '../data/cv';
 
             <ul class="space-y-2.5">
               {cvData.habilidades.map((skill, idx) => (
-                <li class="group flex items-center justify-between border border-[var(--border-hard)]/50 bg-[var(--bg-page)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[var(--ink-main)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]">
+                <li class="group flex items-center justify-between border border-[var(--border-hard)]/25 bg-[var(--bg-page)] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[var(--ink-main)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]">
                   <span>{skill}</span>
-                  <span class="font-mono opacity-70">0{idx + 1}</span>
+                  <span class="font-mono opacity-70">{String(idx + 1).padStart(2, '0')}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section class="border-2 border-[var(--border-hard)] bg-[var(--bg-muted)] p-5 sm:p-6 reveal-block">
+          <section class="panel-soft-border bg-[var(--bg-muted)] p-5 sm:p-6 reveal-block">
             <h2 class="bg-[var(--ink-main)] text-[var(--bg-page)] text-xs font-black tracking-[0.2em] uppercase px-3 py-1.5 mb-4 inline-block">
               Educación
             </h2>
             <div class="space-y-4">
               {cvData.educacion.map((edu) => (
-                <div class="border-l-4 border-[var(--border-hard)] pl-3">
+                <div class="border-l-4 border-[var(--border-hard)]/40 pl-3">
                   <span class="font-mono text-xs font-bold text-[var(--ink-soft)]">{edu.anio}</span>
                   <p class="mt-0.5 text-sm leading-snug">
-                    <span class="edu-title-highlight font-bold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-amber)] transition-colors duration-150 px-1.5 py-0.5 box-decoration-clone">
+                    <span class="edu-title-highlight font-bold text-[var(--accent-ink)]">
                       {edu.titulo}
                     </span>
                   </p>
@@ -478,19 +546,19 @@ import { cvData } from '../data/cv';
           </section>
         </aside>
 
-        <!-- Columna derecha: Experiencia -->
+        <!-- Columna derecha: Experiencia destacada + trayectoria anterior -->
         <section id="experiencia" class="lg:col-span-8 space-y-6 scroll-mt-20">
-          <div class="border-2 border-[var(--border-hard)] bg-[var(--bg-page)] p-5 sm:p-6 md:p-8 reveal-block">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--border-hard)] pb-3 mb-6">
+          <div class="panel-soft-border bg-[var(--bg-page)] p-5 sm:p-6 md:p-8 reveal-block">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hard)]/25 pb-3 mb-6">
               <h2 class="text-sm font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Experiencia Destacada</h2>
-              <span class="text-xs font-mono font-bold bg-[var(--bg-muted)] text-[var(--ink-main)] px-2 py-0.5 border border-[var(--border-hard)]">
+              <span class="text-xs font-mono font-bold bg-[var(--bg-muted)] text-[var(--ink-main)] px-2 py-0.5 border border-[var(--border-hard)]/25">
                 2019 — ACTUAL
               </span>
             </div>
 
             <div class="space-y-6">
               {cvData.experienciaDestacada.map((exp) => (
-                <article class="group border border-[var(--border-hard)]/50 bg-[var(--bg-surface)] text-[var(--ink-main)] p-4 transition-all duration-200 hover:translate-x-1 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:border-[#121110]">
+                <article class="group border border-[var(--border-hard)]/25 bg-[var(--bg-surface)] text-[var(--ink-main)] p-4 transition-all duration-200 hover:translate-x-1 hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:border-[#121110]">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <h3 class="font-black text-base uppercase tracking-tight">{exp.rol}</h3>
                     <span class="font-mono text-xs font-bold bg-[var(--ink-main)] text-[var(--bg-page)] group-hover:bg-[#121110] group-hover:text-[var(--accent)] px-2.5 py-0.5 transition-colors">
@@ -508,12 +576,12 @@ import { cvData } from '../data/cv';
             </div>
           </div>
 
-          <details class="border-2 border-[var(--border-hard)] bg-[var(--bg-surface)] p-5 sm:p-6 group reveal-block">
+          <details class="history-accordion-accent p-5 sm:p-6 group reveal-block">
             <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-xs uppercase tracking-[0.18em] text-[var(--ink-main)]">
               <span>Trayectoria anterior (2006 – 2019)</span>
-              <span class="bg-[var(--ink-main)] text-[var(--bg-page)] px-2 py-0.5 font-mono group-open:rotate-45 transition-transform shrink-0">+</span>
+              <span class="bg-[var(--accent-amber)] text-[#121110] border border-[#121110]/30 px-2 py-0.5 font-mono group-open:rotate-45 transition-transform shrink-0">+</span>
             </summary>
-            <div class="mt-4 pt-4 border-t border-[var(--border-hard)]/30 space-y-3 text-sm text-[var(--ink-main)]">
+            <div class="mt-4 pt-4 border-t border-[var(--border-hard)]/20 space-y-3 text-sm text-[var(--ink-main)]">
               {cvData.experienciaAnterior.map((item) => (
                 <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-[var(--border-hard)]/15 pb-2 last:border-b-0">
                   <span><strong>{item.rol}</strong> — {item.empresa}</span>
@@ -525,9 +593,73 @@ import { cvData } from '../data/cv';
         </section>
 
       </main>
+
+      <!-- Sección Contacto directo: Gmail redactar + WhatsApp con texto personalizado -->
+      <section
+        id="contacto"
+        class="mt-8 border-2 border-[var(--border-hard)] bg-[var(--card-invert-bg)] text-[var(--card-invert-ink)] p-5 sm:p-6 md:p-8 scroll-mt-24 reveal-block"
+      >
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <span class="inline-block bg-[var(--accent)] text-[#121110] text-[10px] font-black uppercase tracking-[0.18em] px-2.5 py-0.5">
+              Contacto Directo
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">
+              ¿Armamos tu próximo proyecto visual o&nbsp;web?
+            </h2>
+            <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
+              Escribime directo por correo o WhatsApp con tu idea, plazos o consulta y lo vemos en&nbsp;detalle.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <a
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group px-4 py-3 border-2 border-[#F4F3EF]/30 bg-transparent text-[#F4F3EF] hover:bg-[#EA4335] hover:border-[#EA4335] hover:text-white transition-colors inline-flex items-center justify-between gap-3 text-xs font-mono font-bold"
+            >
+              <span class="inline-flex items-center gap-2">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z" />
+                </svg>
+                <span>{emailContacto}</span>
+              </span>
+              <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group px-4 py-3 border-2 border-[var(--accent)] bg-[var(--accent)] text-[#121110] hover:bg-[#25D366] hover:border-[#25D366] hover:text-[#121110] transition-colors inline-flex items-center justify-between gap-3 text-xs font-mono font-black uppercase"
+            >
+              <span class="inline-flex items-center gap-2">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z" />
+                </svg>
+                <span>WhatsApp Directo</span>
+              </span>
+              <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer modular -->
+      <footer class="mt-6 no-print">
+        <div class="panel-soft-border bg-[var(--bg-surface)] px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[var(--ink-soft)]">
+          <span>© {new Date().getFullYear()} LACh · RESISTENCIA / CORRIENTES</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#top" class="hover:text-[var(--ink-main)] underline underline-offset-4">ARRIBA ↑</a>
+            <a href="https://www.behance.net/LACh_" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink-main)] underline underline-offset-4">BEHANCE ↗</a>
+            <a href="https://www.linkedin.com/in/lucianoachiesa/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink-main)] underline underline-offset-4">LINKEDIN ↗</a>
+          </div>
+        </div>
+      </footer>
     </div>
 
-<script>
+    <script>
       // Animación de presentación: Iso -> Logo horizontal -> entrada al CV
       const splash = document.getElementById('intro-splash');
       const skipSplashBtn = document.getElementById('skip-splash-btn');
@@ -553,6 +685,15 @@ import { cvData } from '../data/cv';
       } else {
         closeSplash();
       }
+
+      // Morph del nav al scrollear: Logo horizontal en top -> Isotipo cuadrado al bajar
+      const navbar = document.getElementById('main-navbar');
+      const syncNavbarScroll = () => {
+        if (!navbar) return;
+        navbar.classList.toggle('is-scrolled', window.scrollY > 36);
+      };
+      syncNavbarScroll();
+      window.addEventListener('scroll', syncNavbarScroll, { passive: true });
 
       // Reveal al hacer scroll
       const observer = new IntersectionObserver(
@@ -677,27 +818,3 @@ import { cvData } from '../data/cv';
     </script>
   </body>
 </html>
-<style is:global>
-  @media (min-width: 768px) {
-    .bg-var--accent {
-      min-width: 1px;
-      max-height: 80%;
-      margin-left: auto;
-      box-sizing: content-box;
-    }
-    .relative {
-      box-sizing: border-box;
-      justify-content: space-around;
-    }
-    .italic {
-      max-width: 83%;
-    }
-  }
-  .relative {
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    max-width: 100%;
-  }
-</style>
