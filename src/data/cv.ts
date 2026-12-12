@@ -24,8 +24,8 @@ export const cvData = {
       empresa: "Hey Harvey (Agencia de Marketing)",
       tareas: [
         "Implementación y Desarrollo Web",
-        "Supervisión de Diseñadores Gráficos de Marketing Digital.",        
-        "Creación de piezas para RRSS, Branding & Web.",
+        "Supervisión Diseñadores Gráficos de MKT Digital.",        
+        "Creación piezas RRSS, Branding & Web.",
         "Edición de fotografías.",
       ],
     },
@@ -35,7 +35,7 @@ export const cvData = {
       empresa: "Humana Mkt",
       tareas: [
         "Dirección de equipo (DG, CM y Video) y planificación de calendarios.",
-        "Creación de piezas visuales para RRSS/Web y edición fotográfica.",
+        "Creación piezas RRSS/Web y edición fotográfica.",
       ],
     },
     {
@@ -43,7 +43,7 @@ export const cvData = {
       rol: "Community Manager",
       empresa: "SHOCK",
       tareas: [
-        "Planificación de calendarios, seguimiento de cuentas y redacción de copies.",
+        "Planificación calendarios, seguimiento de cuentas y redacción de copies.",
         "Diseño gráfico para redes/web y edición fotográfica.",
       ],
     },
