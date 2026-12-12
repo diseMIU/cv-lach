@@ -138,31 +138,37 @@ html.dark .asset-dark {
     border-color: var(--border-hard);
   }
 
-  /* Contorno fino y proporcionado en mobile (393px) y desktop */
+  /* Subtítulo limpio en móvil (sin artefactos de stroke) y contorneado en sm+ */
   .hero-outline-text,
   .hero-role-outline {
     font-weight: 800;
     letter-spacing: 0.03em;
-    line-height: 1.08;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.85px var(--ink-main);
-    paint-order: stroke fill;
+    line-height: 1.1;
+    color: var(--ink-soft);
+    -webkit-text-fill-color: var(--ink-soft);
+    -webkit-text-stroke: 0;
     text-shadow: none;
+    filter: none;
+    max-width: 100%;
+    overflow-wrap: break-word;
   }
 
-  @media (min-width: 420px) {
-    .hero-outline-text,
-    .hero-role-outline {
-      -webkit-text-stroke: 1.05px var(--ink-main);
-    }
-  }
-
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .hero-outline-text,
     .hero-role-outline {
       font-weight: 900;
       letter-spacing: 0.025em;
+      line-height: 1.08;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.35px var(--ink-main);
+      overflow-wrap: normal;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-outline-text,
+    .hero-role-outline {
       -webkit-text-stroke: 1.5px var(--ink-main);
     }
   }
@@ -171,25 +177,18 @@ html.dark .asset-dark {
   html.dark .hero-role-outline,
   [data-theme="dark"] .hero-outline-text,
   [data-theme="dark"] .hero-role-outline {
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.85px var(--ink-main);
+    color: var(--ink-soft);
+    -webkit-text-fill-color: var(--ink-soft);
+    -webkit-text-stroke: 0;
   }
 
-  @media (min-width: 420px) {
+  @media (min-width: 640px) {
     html.dark .hero-outline-text,
     html.dark .hero-role-outline,
     [data-theme="dark"] .hero-outline-text,
     [data-theme="dark"] .hero-role-outline {
-      -webkit-text-stroke: 1.05px var(--ink-main);
-    }
-  }
-
-  @media (min-width: 768px) {
-    html.dark .hero-outline-text,
-    html.dark .hero-role-outline,
-    [data-theme="dark"] .hero-outline-text,
-    [data-theme="dark"] .hero-role-outline {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
       -webkit-text-stroke: 1.4px var(--ink-main);
     }
   }
@@ -283,6 +282,24 @@ html.dark .edu-title-highlight:hover,
   animation: pill-blink-yellow 0.85s steps(2, end) infinite;
 }
 
+/* Titileo sutil para el badge 2019 — ACTUAL */
+@keyframes period-blink-subtle {
+  0%, 55% {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    border-color: #121110;
+  }
+  56%, 100% {
+    background-color: var(--bg-muted);
+    color: var(--ink-main);
+    border-color: color-mix(in srgb, var(--border-hard) 30%, transparent);
+  }
+}
+
+.badge-period-blink {
+  animation: period-blink-subtle 1.2s steps(2, end) infinite;
+}
+
 /* Evita que estilos hover queden pegados tras tocar en pantallas táctiles */
 @media (hover: none) {
   .nav-box:hover {
@@ -333,6 +350,9 @@ html.dark .edu-title-highlight:hover,
   #intro-splash {
     display: none !important;
   }
+  .badge-period-blink {
+    animation: none !important;
+  }
 }
 
 @media print {
@@ -353,18 +373,17 @@ html.dark .edu-title-highlight:hover,
     print-color-adjust: exact !important;
   }
 
-  /* Ocultar elementos interactivos / no imprimibles */
   .no-print,
   #intro-splash,
   header.nav-fixed,
   #mobile-nav-drawer,
+  #behance-dropdown,
   .grid-guide,
   .reg-cross,
   button {
     display: none !important;
   }
 
-  /* Mostrar todos los bloques revelados sin desplazamientos ni opacidad 0 */
   .reveal-block,
   .reveal-block *,
   #contacto,
@@ -374,16 +393,14 @@ html.dark .edu-title-highlight:hover,
     visibility: visible !important;
   }
 
-  /* Contenedor principal ajustado a A4 */
   #top {
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;
   }
 
-  /* Hero en A4: replica la estructura de desktop (título + subtítulo a la izquierda / avatar + quote a la derecha) */
   #top > section.hero-edge-frame {
-    padding: 3.2mm 3.8mm !important;
+    padding: 3mm 3.6mm !important;
     margin-bottom: 2.5mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
@@ -406,28 +423,29 @@ html.dark .edu-title-highlight:hover,
   }
 
   #top h1 > span:first-child {
-    font-size: 17.5pt !important;
+    font-size: 17pt !important;
     line-height: 1.04 !important;
     white-space: nowrap !important;
   }
 
   #top h1 > .hero-outline-text {
-    font-size: 11.5pt !important;
+    font-size: 11pt !important;
     line-height: 1.1 !important;
     margin-top: 1.2mm !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
     -webkit-text-stroke: 0.95px #2B2D2F !important;
     white-space: nowrap !important;
   }
 
   #top > section.hero-edge-frame p.text-xs,
   #top > section.hero-edge-frame p.sm\:text-sm {
-    font-size: 7.8pt !important;
-    line-height: 1.28 !important;
+    font-size: 7.6pt !important;
+    line-height: 1.25 !important;
     margin-top: 2mm !important;
     max-width: 100% !important;
   }
 
-  /* Conjunto avatar + quote equilibrado y sin corte */
   #top > section.hero-edge-frame .lg\:col-span-6:last-child > div {
     display: flex !important;
     flex-direction: row !important;
@@ -436,29 +454,29 @@ html.dark .edu-title-highlight:hover,
   }
 
   #top > section.hero-edge-frame .lg\:col-span-6:last-child > div > div:first-child {
-    width: 31mm !important;
+    width: 30mm !important;
     max-width: none !important;
-    min-height: 36mm !important;
+    min-height: 35mm !important;
     aspect-ratio: auto !important;
     margin: 0 !important;
-    flex: 0 0 31mm !important;
+    flex: 0 0 30mm !important;
   }
 
   #top > section.hero-edge-frame .lg\:col-span-6:last-child > div > div:last-child {
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    min-height: 36mm !important;
-    padding: 2.6mm 3mm !important;
+    min-height: 35mm !important;
+    padding: 2.5mm 3mm !important;
   }
 
   #top blockquote {
-    font-size: 8pt !important;
-    line-height: 1.38 !important;
+    font-size: 7.8pt !important;
+    line-height: 1.35 !important;
     max-width: none !important;
   }
 
   #top blockquote > span {
-    padding: 0.25mm 0.9mm !important;
+    padding: 0.2mm 0.8mm !important;
   }
 
   #top img[alt="Retrato de Luciano A. Chiesa"] {
@@ -467,20 +485,19 @@ html.dark .edu-title-highlight:hover,
 
   .hero-meta-band {
     margin-top: 2.5mm !important;
-    padding: 2.4mm 3mm !important;
+    padding: 2.2mm 3mm !important;
     gap: 2mm !important;
   }
 
   .hero-meta-band p.text-xl,
   .hero-meta-band p.sm\:text-2xl {
-    font-size: 10.5pt !important;
+    font-size: 10pt !important;
   }
 
   .hero-meta-band .text-xs {
-    font-size: 7.4pt !important;
+    font-size: 7.2pt !important;
   }
 
-  /* Grilla principal: columnas lado a lado */
   main {
     margin-top: 2.5mm !important;
     display: grid !important;
@@ -489,22 +506,16 @@ html.dark .edu-title-highlight:hover,
     align-items: start !important;
   }
 
-  #skills,
-  #experiencia {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 2.5mm !important;
-  }
-
+  #skills > details,
   #skills > section,
-  #experiencia > div {
+  #experiencia {
     padding: 2.8mm 3.2mm !important;
     margin: 0 !important;
   }
 
   #skills ul.space-y-2\.5 > li {
     padding: 1.2mm 2.2mm !important;
-    font-size: 7.4pt !important;
+    font-size: 7.3pt !important;
   }
 
   #skills .space-y-2\.5 {
@@ -516,111 +527,95 @@ html.dark .edu-title-highlight:hover,
   #skills .space-y-4 {
     display: flex !important;
     flex-direction: column !important;
-    gap: 2mm !important;
+    gap: 1.8mm !important;
   }
 
+  #experiencia .space-y-4,
   #experiencia .space-y-6 {
     display: flex !important;
     flex-direction: column !important;
-    gap: 2mm !important;
+    gap: 1.8mm !important;
   }
 
-  #experiencia article {
-    padding: 2.4mm 3mm !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+  #experiencia details > summary {
+    padding: 2.2mm 2.8mm !important;
   }
 
-  #experiencia article h3 {
-    font-size: 8.8pt !important;
+  #experiencia details h3 {
+    font-size: 8.6pt !important;
   }
 
-  #experiencia article ul,
-  #experiencia article p {
-    font-size: 7.7pt !important;
+  #experiencia details > div {
+    padding: 2mm 2.8mm !important;
+    font-size: 7.5pt !important;
     line-height: 1.25 !important;
   }
 
-  #experiencia article .mb-3,
-  #experiencia article .mb-2 {
-    margin-bottom: 1.2mm !important;
-  }
-
-  #experiencia article .space-y-1 > li + li {
-    margin-top: 0.6mm !important;
-  }
-
-  /* Segunda hoja: Trayectoria anterior a ancho completo con buen aire */
   details.history-accordion-accent {
-    grid-column: 1 / -1 !important;
-    break-before: page !important;
-    page-break-before: always !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-    margin: 4mm 0 0 0 !important;
-    padding: 5.5mm 6mm !important;
+    margin-top: 2.5mm !important;
+    padding: 3.5mm 4mm !important;
   }
 
   details.history-accordion-accent summary {
-    font-size: 9.2pt !important;
-    padding-bottom: 2.5mm !important;
+    font-size: 8.5pt !important;
+    padding-bottom: 1.5mm !important;
   }
 
   details.history-accordion-accent > div {
-    margin-top: 3.5mm !important;
-    padding-top: 3.5mm !important;
+    margin-top: 2mm !important;
+    padding-top: 2mm !important;
   }
 
   details.history-accordion-accent > div > div {
-    padding-top: 2.4mm !important;
-    padding-bottom: 2.4mm !important;
-    font-size: 8.6pt !important;
-    line-height: 1.4 !important;
+    padding-top: 1.5mm !important;
+    padding-bottom: 1.5mm !important;
+    font-size: 7.8pt !important;
+    line-height: 1.3 !important;
   }
 
   .edu-title-highlight {
     padding: 0.1mm 1.2mm !important;
-    font-size: 7.7pt !important;
+    font-size: 7.5pt !important;
   }
 
-  .badge-available-blink {
+  .badge-available-blink,
+  .badge-period-blink {
     animation: none !important;
     background-color: var(--accent) !important;
     color: #121110 !important;
     border-color: #121110 !important;
     padding: 0.8mm 2mm !important;
     font-size: 7pt !important;
-    margin-bottom: 1.5mm !important;
   }
 
-  /* Contacto directo con margen superior limpio y buen espaciado interno */
   #contacto {
-    grid-column: 1 / -1 !important;
     background: #2B2D2F !important;
     color: #F4F3EF !important;
     border-color: #121110 !important;
-    margin-top: 6.5mm !important;
-    margin-bottom: 4mm !important;
-    padding: 5.5mm 6mm !important;
+    margin-top: 4mm !important;
+    margin-bottom: 2mm !important;
+    padding: 4.5mm 5mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   #contacto h2 {
-    font-size: 12pt !important;
-    margin-top: 1.5mm !important;
+    font-size: 11pt !important;
+    margin-top: 1.2mm !important;
   }
 
   #contacto p {
-    font-size: 8.5pt !important;
-    line-height: 1.4 !important;
-    margin-top: 1.5mm !important;
+    font-size: 8.2pt !important;
+    line-height: 1.35 !important;
+    margin-top: 1.2mm !important;
   }
 
   #contacto a {
     color: #F4F3EF !important;
-    padding: 2.5mm 3.5mm !important;
-    font-size: 8pt !important;
+    padding: 2mm 3mm !important;
+    font-size: 7.6pt !important;
     text-decoration: none !important;
   }
 }
