@@ -11,6 +11,12 @@ const telefonoWhatsApp = telefonoDigitos.startsWith('54')
   : telefonoDigitos || '5493625143382';
 const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailContacto}&su=Consulta%20por%20proyecto%20visual%20/%20web`;
 const whatsappUrl = `https://wa.me/${telefonoWhatsApp}?text=Hola%20Luciano,%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20consultarte%20por%20un%20proyecto.`;
+// Número visible dentro del botón de WhatsApp solo en impresión/PDF (sin prefijo internacional)
+const telefonoVisible =
+  String(cvData.contacto.telefono || '')
+    .replace(/^\(\+?54\)\s*/, '')
+    .replace(/^\+?54\s*9?\s*/, '')
+    .trim() || '362 514-3382';
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -607,7 +613,7 @@ const whatsappUrl = `https://wa.me/${telefonoWhatsApp}?text=Hola%20Luciano,%20vi
         </aside>
 
         <!-- Columna derecha en escritorio / 1.ª en una sola columna: Experiencia destacada (1er ítem desplegado siempre) + Trayectoria anterior -->
-        <div class="order-1 lg:order-none lg:col-span-8 min-w-0 space-y-6">
+        <div id="col-principal" class="order-1 lg:order-none lg:col-span-8 min-w-0 space-y-6">
           <section id="experiencia" class="panel-soft-border bg-[var(--bg-page)] p-5 sm:p-6 md:p-8 reveal-block scroll-mt-20">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hard)]/25 pb-3 mb-6">
               <h2 class="text-sm font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Experiencia Destacada</h2>
@@ -709,6 +715,7 @@ const whatsappUrl = `https://wa.me/${telefonoWhatsApp}?text=Hola%20Luciano,%20vi
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z" />
                 </svg>
                 <span>WhatsApp Directo</span>
+                <span class="hidden print:inline whitespace-nowrap">· {telefonoVisible}</span>
               </span>
               <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </a>

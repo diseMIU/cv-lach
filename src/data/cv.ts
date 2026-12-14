@@ -2,7 +2,7 @@ export const cvData = {
   nombre: "LUCIANO A. CHIESA",
   titulo: "Diseñador Gráfico-Web / Gestor RRSS",
   subtitulo: "GRAPHIC & WEB DESIGNER",
-  bio: "Diseñador Gráfico/Web y Gestor de RRSS con experiencia en Artes Gráficas y Digital.",
+  bio: "Diseñador Gráfico/Web | Gestor de RRSS con experiencia en Artes Gráficas y Digital.",
   contacto: {
     telefono: "(+54) 362 514-3382",
     web: "https://www.lach.com.ar",
@@ -24,7 +24,7 @@ export const cvData = {
       empresa: "Hey Harvey (Agencia de Marketing)",
       tareas: [
         "Implementación y Desarrollo Web",
-        "Supervisión Diseñadores Gráficos de MKT Digital.",        
+        "Supervisión de Diseñadores Gráficos.",        
         "Creación piezas RRSS, Branding & Web.",
         "Edición de fotografías.",
       ],

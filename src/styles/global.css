@@ -590,13 +590,30 @@ html.dark .edu-title-highlight:hover,
     font-size: 7pt !important;
   }
 
+  /* Fila lado a lado en impresión: Trayectoria Anterior + Contacto Directo */
+  main > div:has(details.history-accordion-accent),
+  .print-history-contact-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 3mm !important;
+    align-items: start !important;
+    grid-column: 1 / -1 !important;
+  }
+
+  main > div:has(details.history-accordion-accent) > details.history-accordion-accent,
+  .print-history-contact-row > details.history-accordion-accent {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    height: 100% !important;
+  }
+
   #contacto {
     background: #2B2D2F !important;
     color: #F4F3EF !important;
     border-color: #121110 !important;
-    margin-top: 4mm !important;
-    margin-bottom: 2mm !important;
-    padding: 4.5mm 5mm !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 3.5mm 4mm !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -617,5 +634,12 @@ html.dark .edu-title-highlight:hover,
     padding: 2mm 3mm !important;
     font-size: 7.6pt !important;
     text-decoration: none !important;
+  }
+
+  /* Muestra el número 362 514-3382 en el enlace/botón de WhatsApp de #contacto solo al imprimir */
+  #contacto a[href*="wa.me"]::after,
+  #contacto a[href*="whatsapp.com"]::after {
+    content: " · 362 514-3382" !important;
+    font-weight: 700 !important;
   }
 }
