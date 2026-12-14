@@ -3,10 +3,14 @@ import '../styles/global.css';
 import ConstructivistMarks from '../components/ConstructivistMarks.astro';
 import { cvData } from '../data/cv';
 
-const emailContacto = (cvData as any).email || 'lucianoachiesa@gmail.com';
-const telefonoRaw = String((cvData as any).whatsapp || (cvData as any).telefono || '5493624000000').replace(/\D/g, '');
-const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailContacto)}&su=${encodeURIComponent('Consulta por proyecto — Branding & Web')}&body=${encodeURIComponent('Hola Luciano, vi tu CV/Portfolio y me gustaría conversar sobre un proyecto.')}`;
-const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hola Luciano, vi tu CV/Portfolio y me gustaría consultarte por un proyecto.')}`;
+const emailContacto = cvData.contacto.email || 'luchianochiesa@gmail.com';
+// Normaliza el teléfono al formato internacional de WhatsApp Argentina (549 + área + número)
+const telefonoDigitos = String(cvData.contacto.telefono || '').replace(/\D/g, '');
+const telefonoWhatsApp = telefonoDigitos.startsWith('54')
+  ? `549${telefonoDigitos.slice(2).replace(/^9/, '')}`
+  : telefonoDigitos || '5493625143382';
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailContacto}&su=Consulta%20por%20proyecto%20visual%20/%20web`;
+const whatsappUrl = `https://wa.me/${telefonoWhatsApp}?text=Hola%20Luciano,%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20consultarte%20por%20un%20proyecto.`;
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -119,15 +123,16 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
 
     <!-- Nav fijo integrado: Logo horizontal arriba -> Isotipo cuadrado al scrollear -->
     <header id="main-navbar" class="nav-fixed no-print">
-      <div class="max-w-[1120px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <div class="relative w-full max-w-[1120px] mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-end md:justify-between gap-2">
+        <!-- Logo: centrado por posición absoluta mientras el menú está oculto (< md) y en flujo normal en escritorio -->
         <a
           href="#top"
-          class="px-1 sm:px-2 py-1 flex items-center shrink-0 transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-[0.98]"
+          class="absolute left-1/2 inset-y-0 -translate-x-1/2 md:static md:left-auto md:translate-x-0 px-1 sm:px-2 py-1 flex items-center justify-center shrink-0 transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-[0.98]"
           aria-label="Inicio L▲Ch"
         >
-          <span class="nav-brand-stack">
+          <span class="nav-brand-stack justify-items-center md:justify-items-start">
             <!-- Estado inicial (top): Logo horizontal -->
-            <span class="nav-brand-logo flex items-center">
+            <span class="nav-brand-logo flex items-center justify-self-center md:justify-self-start">
               <img
                 src="/LACh-logo-light.svg"
                 alt="Logo horizontal L▲Ch"
@@ -143,7 +148,7 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
             </span>
 
             <!-- Estado al scrollear: Isotipo cuadrado -->
-            <span class="nav-brand-iso flex items-center">
+            <span class="nav-brand-iso flex items-center justify-self-center md:justify-self-start">
               <img
                 src="/LACh-Iso-light.svg"
                 alt="Isotipo L▲Ch"
@@ -254,12 +259,12 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
           </button>
         </div>
 
-        <!-- Controles compactos + hamburguesa en móvil (< md) -->
-        <div class="flex md:hidden items-center gap-1.5 shrink-0">
+        <!-- Controles compactos + hamburguesa en móvil (< md): pegados a la derecha del header -->
+        <div class="relative z-10 ml-auto flex md:hidden items-center justify-end gap-1.5 min-w-0 shrink-0">
           <button
             type="button"
             id="export-pdf-btn-mobile"
-            class="px-2.5 py-2 text-[11px] font-mono font-bold uppercase bg-[var(--accent)] text-[var(--accent-ink)] border-[1.5px] border-[#121110] cursor-pointer"
+            class="px-2 min-[400px]:px-2.5 py-2 text-[11px] font-mono font-bold uppercase whitespace-nowrap bg-[var(--accent)] text-[var(--accent-ink)] border-[1.5px] border-[#121110] cursor-pointer"
           >
             PDF ↗
           </button>
@@ -347,123 +352,141 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
           <span>RESISTENCIA / CORRIENTES · NEA, ARGENTINA</span>
         </div>
 
-        <!-- Fila principal del Hero: Titulado (6 cols) + Avatar y Cita en pastilla (6 cols) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Fila principal del Hero: titulado a la izquierda + avatar y cita a la derecha.
+             ≥ 960px (Laptop 1023px / Desktop 1440px): grilla de 12 columnas, texto (6 cols) +
+             avatar/cita (6 cols) en paralelo, con el mismo esquema del Desktop.
+             < 960px (Tablet 767px / Phone 479px / 393px): la misma fila pasa a flex con wrap;
+             el avatar (ancho fijo, shrink-0) sube a la derecha del titulado y la caja amarilla
+             de quote cae debajo a ancho completo.
+             No se duplican nodos HTML: los dos wrappers de la columna derecha usan
+             contents en < 960px, así avatar y quote participan como ítems del flex padre.
+             En @media print global.css fuerza display:grid/flex con !important, por lo que el PDF
+             conserva la estructura de dos columnas y los selectores .lg\:col-span-6.
+             Nota: los pasos responsivos usan min-[Npx] porque en Tailwind v4 las variantes
+             arbitrarias se ordenan por valor, evitando que un tamaño de escritorio pise al de
+             la vista intermedia.
+             Las clases lg:col-span-6 se conservan aunque min-[960px]:col-span-6 ya cubra ese ancho:
+             global.css las usa como selector en los estilos de impresión/PDF. -->
+        <div class="flex flex-wrap items-start gap-3 min-[640px]:gap-4 min-[960px]:grid min-[960px]:grid-cols-12 min-[960px]:gap-8 min-[960px]:items-center">
           <!-- Columna izquierda: 2 líneas equilibradas en desktop y proporción limpia sin recortes en mobile -->
-          <div class="lg:col-span-6 min-w-0 flex flex-col justify-center">
-            <span class="badge-available-blink inline-block w-fit max-w-full border-2 border-[var(--border-hard)] text-[10px] sm:text-[11px] font-black tracking-[0.16em] uppercase px-2.5 py-1 mb-3 sm:mb-4">
+          <div class="min-w-0 flex flex-1 flex-col justify-center min-[960px]:col-span-6 lg:col-span-6">
+            <span class="badge-available-blink inline-block w-fit max-w-full border-2 border-[var(--border-hard)] text-[10px] min-[640px]:text-[11px] font-black tracking-[0.16em] uppercase px-2.5 py-1 mb-3 min-[640px]:mb-4">
               DISPONIBLE PARA PROYECTO
             </span>
             <h1 class="uppercase tracking-tight min-w-0 max-w-full">
-              <span class="block text-[1.3rem] sm:text-[2.25rem] xl:text-[2.65rem] font-black leading-[1.04] text-[var(--ink-main)] lg:whitespace-nowrap">
+              <span class="block text-[1.3rem] min-[640px]:text-[2.25rem] min-[960px]:text-[2rem] min-[1024px]:text-[2.25rem] min-[1280px]:text-[2.65rem] font-black leading-[1.04] text-[var(--ink-main)] min-[960px]:whitespace-nowrap">
                 {cvData.nombre}
               </span>
-              <span class="block hero-outline-text text-[0.95rem] sm:text-[1.5rem] xl:text-[1.82rem] mt-1.5 lg:whitespace-nowrap">
+              <span class="block hero-outline-text text-[0.95rem] min-[640px]:text-[1.5rem] min-[960px]:text-[1.35rem] min-[1024px]:text-[1.5rem] min-[1280px]:text-[1.82rem] mt-1.5 min-[960px]:whitespace-nowrap">
                 BRANDING &amp; WEB DESIGNER
               </span>
             </h1>
-            <p class="mt-3 text-xs sm:text-sm text-[var(--ink-soft)] max-w-md leading-relaxed">
+            <p class="mt-3 text-xs min-[640px]:text-sm text-[var(--ink-soft)] max-w-md leading-relaxed">
               Identidad visual, sistemas editoriales y sitios web enfocados en claridad, carácter y&nbsp;conversión.
             </p>
           </div>
 
-<!-- Avatar + cita en pastilla -->
-<div class="lg:col-span-6 min-w-0 flex flex-col justify-center">
-  <div class="relative flex flex-row items-stretch gap-3 sm:gap-5 max-w-full">
-    <!-- Avatar + sello Iso adaptado al alto de la caja de quote en mobile -->
-    <div class="relative z-20 w-28 sm:w-44 md:w-48 shrink-0 flex">
-      <div class="absolute inset-0 translate-x-1 translate-y-1 sm:translate-x-1.5 sm:translate-y-1.5 bg-[#121110]/20 blur-[2px] pointer-events-none"></div>
-      <div class="relative w-full h-full min-h-[168px] border-2 border-[#121110] bg-[#ECEAE4] overflow-hidden">
-        <img
-          src="/avatar-mobile.png"
-          alt="Retrato de Luciano A. Chiesa para móvil"
-          loading="eager"
-          decoding="sync"
-          class="block sm:hidden print:hidden w-full h-full object-cover object-[50%_15%]"
-        />
-        <img
-          src="/avatar.jpg"
-          alt="Retrato de Luciano A. Chiesa"
-          loading="eager"
-          decoding="sync"
-          class="hidden sm:block print:block w-full h-full object-cover object-[50%_12%]"
-        />
-      </div>
+          <!-- Avatar + cita en pastilla. En < 960px este wrapper se disuelve (contents)
+               para que avatar y quote sean ítems del flex de la fila principal. -->
+          <div class="min-w-0 contents min-[960px]:flex min-[960px]:flex-col min-[960px]:justify-center min-[960px]:col-span-6 lg:col-span-6">
+            <div class="relative contents min-[960px]:flex min-[960px]:flex-row items-stretch gap-3 min-[480px]:gap-4 min-[640px]:gap-5 min-[960px]:gap-4 min-[1024px]:gap-6 min-w-0 w-full max-w-[30rem] mx-auto min-[960px]:mx-0 min-[960px]:max-w-full mt-1 min-[640px]:mt-1.5 min-[960px]:mt-0">
+              <!-- Avatar + sello Iso: el alto lo marca la caja de quote, el ancho se ajusta por breakpoint -->
+              <div class="relative z-20 w-24 min-[420px]:w-28 min-[640px]:w-32 min-[960px]:w-40 shrink-0 aspect-square self-center min-[960px]:self-stretch min-[960px]:aspect-auto print:self-stretch">
+                <div class="absolute inset-0 translate-x-1 translate-y-1 min-[640px]:translate-x-1.5 min-[640px]:translate-y-1.5 bg-[#121110]/20 blur-[2px] pointer-events-none"></div>
+                <div class="absolute inset-0 border-2 border-[#121110] bg-[#ECEAE4] overflow-hidden">
+                  <img
+                    src="/avatar-mobile.png"
+                    alt="Retrato de Luciano A. Chiesa para móvil"
+                    loading="eager"
+                    decoding="sync"
+                    class="block min-[640px]:hidden print:hidden w-full h-full object-cover object-[50%_15%]"
+                  />
+                  <img
+                    src="/avatar.jpg"
+                    alt="Retrato de Luciano A. Chiesa"
+                    loading="eager"
+                    decoding="sync"
+                    class="hidden min-[640px]:block print:block w-full h-full object-cover object-[50%_12%]"
+                  />
+                </div>
 
-      <!-- Isotipo cuadrado integrado en la esquina superior del retrato -->
-      <div class="absolute -top-2.5 -right-2.5 sm:-top-3 sm:-right-3 z-30 w-8 h-8 sm:w-11 sm:h-11 border-2 border-[#121110] bg-[var(--bg-page)] p-1 shadow-[2px_2px_0px_rgba(18,17,16,0.35)]">
-        <img
-          src="/LACh-Iso-light.svg"
-          alt="Isotipo L▲Ch"
-          class="asset-light w-full h-full object-contain"
-        />
-        <img
-          src="/LACh-Iso-dark.svg"
-          alt="Isotipo L▲Ch"
-          class="asset-dark w-full h-full object-contain"
-        />
-      </div>
-    </div>
+                <!-- Isotipo cuadrado integrado en la esquina superior del retrato -->
+                <div class="absolute -top-2.5 -right-2.5 min-[640px]:-top-3 min-[640px]:-right-3 z-30 w-9 h-9 min-[640px]:w-11 min-[640px]:h-11 border-2 border-[#121110] bg-[var(--bg-page)] p-1 shadow-[2px_2px_0px_rgba(18,17,16,0.35)]">
+                  <img
+                    src="/LACh-Iso-light.svg"
+                    alt="Isotipo L▲Ch"
+                    class="asset-light w-full h-full object-contain"
+                  />
+                  <img
+                    src="/LACh-Iso-dark.svg"
+                    alt="Isotipo L▲Ch"
+                    class="asset-dark w-full h-full object-contain"
+                  />
+                </div>
+              </div>
 
-    <!-- Pastilla naranja-amarillenta: define el alto que acompaña el avatar -->
-    <div class="relative z-10 flex-1 min-w-0 min-h-[168px] border-2 border-[var(--border-hard)] bg-[var(--accent-amber)] text-[var(--accent-ink)] p-3 sm:p-4 flex flex-col justify-between">
-      <div class="flex items-start gap-2 sm:gap-2.5 min-w-0">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0 mt-0.5 opacity-85"
-        >
-          <path d="M6.5 6C4.57 6 3 7.57 3 9.5V14h4.5v4H3v1.5C3 20.33 3.67 21 4.5 21h3C8.88 21 10 19.88 10 18.5V9.5C10 7.57 8.43 6 6.5 6Zm11 0C15.57 6 14 7.57 14 9.5V14h4.5v4H14v1.5c0 .83.67 1.5 1.5 1.5h3c1.38 0 2.5-1.12 2.5-2.5V9.5C21 7.57 19.43 6 17.5 6Z" />
-        </svg>
+              <!-- Pastilla naranja-amarillenta: alto según contenido (h-auto), sin huecos ni espacio vacío.
+                   < 960px ocupa el ancho completo debajo del titulado + avatar; desde min-[960px]
+                   vuelve a compartir fila con el avatar (min-[960px]:flex-1). -->
+              <div class="relative z-10 w-full min-[960px]:w-auto min-[960px]:flex-1 min-w-0 h-auto min-h-[128px] min-[960px]:min-h-[172px] border-2 border-[var(--border-hard)] bg-[var(--accent-amber)] text-[var(--accent-ink)] p-3 min-[480px]:p-3.5 min-[640px]:p-4 flex flex-col justify-between">
+                <div class="flex items-start gap-2 min-[640px]:gap-2.5 min-w-0">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="w-4 h-4 min-[640px]:w-5 min-[640px]:h-5 fill-current shrink-0 mt-0.5 opacity-85"
+                  >
+                    <path d="M6.5 6C4.57 6 3 7.57 3 9.5V14h4.5v4H3v1.5C3 20.33 3.67 21 4.5 21h3C8.88 21 10 19.88 10 18.5V9.5C10 7.57 8.43 6 6.5 6Zm11 0C15.57 6 14 7.57 14 9.5V14h4.5v4H14v1.5c0 .83.67 1.5 1.5 1.5h3c1.38 0 2.5-1.12 2.5-2.5V9.5C21 7.57 19.43 6 17.5 6Z" />
+                  </svg>
 
-        <blockquote class="italic text-[11px] sm:text-[13.5px] font-semibold leading-snug sm:leading-[1.68] text-pretty min-w-0">
-          <span class="bg-[var(--accent)] text-[var(--accent-ink)] px-1 py-0.5 box-decoration-clone"> Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al&nbsp;'error'. </span>
-        </blockquote>
-      </div>
+                  <blockquote class="italic text-[11px] min-[480px]:text-[11.5px] min-[640px]:text-[13.5px] font-semibold leading-snug min-[640px]:leading-[1.68] text-pretty min-w-0 max-w-full">
+                    <span class="bg-[var(--accent)] text-[var(--accent-ink)] px-1 py-0.5 box-decoration-clone"> Atención al detalle y creatividad para buscar soluciones, tanto funcionales como estéticas, pero sin perder esa chispa que nos hace humanos y propensos al&nbsp;'error'. </span>
+                  </blockquote>
+                </div>
 
-      <div class="mt-2.5 pt-2 border-t-2 border-[#121110] flex items-center justify-between gap-2">
-        <a
-          href="#experiencia"
-          class="text-[10px] sm:text-xs font-black uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1 whitespace-nowrap"
-        >
-          <span>VER EXPERIENCIA</span>
-          <span class="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 bg-[#121110] text-[var(--accent)] text-[9px] sm:text-[10px] leading-none shrink-0">
-            ↗
-          </span>
-        </a>
+                <div class="mt-3 pt-2 min-[640px]:pt-2.5 border-t-2 border-[#121110] flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 min-w-0">
+                  <a
+                    href="#experiencia"
+                    class="text-[10px] min-[640px]:text-xs min-[1024px]:text-[11px] min-[1120px]:text-xs font-black uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <span>VER EXPERIENCIA</span>
+                    <span class="inline-flex items-center justify-center w-3.5 h-3.5 min-[640px]:w-4 min-[640px]:h-4 bg-[#121110] text-[var(--accent)] text-[9px] min-[640px]:text-[10px] leading-none shrink-0">
+                      ↗
+                    </span>
+                  </a>
 
-        <span class="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider opacity-80 whitespace-nowrap">
-          PORTFOLIO / CV
-        </span>
-      </div>
-    </div>
-  </div>
-  </div>
-</div>
+                  <span class="hidden min-[420px]:inline font-mono text-[10px] min-[1120px]:text-[11px] font-bold uppercase tracking-wide min-[1120px]:tracking-wider opacity-80 whitespace-nowrap">
+                    PORTFOLIO / CV
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Franja gris transparente: métricas + Portafolios Behance + LinkedIn -->
-        <div class="hero-meta-band mt-6 sm:mt-8 p-4 sm:p-5 flex flex-col items-center text-center gap-4 max-w-full">
-          <div class="w-full max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div class="hero-meta-band mt-6 min-[640px]:mt-8 p-4 min-[640px]:p-5 flex flex-col items-center text-center gap-4 min-[640px]:gap-5 max-w-full">
+          <div class="w-full max-w-3xl mx-auto grid grid-cols-1 min-[640px]:grid-cols-3 gap-3 min-[640px]:gap-4 text-xs">
             <div>
-              <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">+15</p>
-              <p class="text-[var(--ink-soft)]">Años de trayectoria</p>
+              <p class="text-xl min-[640px]:text-2xl font-black font-mono text-[var(--ink-main)]">+15</p>
+              <p class="text-[var(--ink-soft)] text-balance">Años de trayectoria</p>
             </div>
             <div>
-              <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">03</p>
-              <p class="text-[var(--ink-soft)]">Ejes: Diseño · Web · Pauta</p>
+              <p class="text-xl min-[640px]:text-2xl font-black font-mono text-[var(--ink-main)]">03</p>
+              <p class="text-[var(--ink-soft)] text-balance">Ejes: Diseño · Web · Pauta</p>
             </div>
             <div>
-              <p class="text-xl sm:text-2xl font-black font-mono text-[var(--ink-main)]">NEA</p>
-              <p class="text-[var(--ink-soft)]">Chaco &amp; Corrientes</p>
+              <p class="text-xl min-[640px]:text-2xl font-black font-mono text-[var(--ink-main)]">NEA</p>
+              <p class="text-[var(--ink-soft)] text-balance">Chaco &amp; Corrientes</p>
             </div>
           </div>
 
-          <div class="w-full max-w-3xl mx-auto pt-3 border-t border-[var(--border-hard)]/15 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-mono">
+          <!-- Enlaces sin separadores: apilados y centrados en phone; fila centrada de una sola línea desde 640px (URLs sin cortes) -->
+          <div class="w-full max-w-3xl mx-auto pt-3.5 border-t border-[var(--border-hard)]/15 flex flex-col min-[640px]:flex-row flex-wrap items-center justify-center gap-x-2.5 min-[640px]:gap-x-3 min-[960px]:gap-x-6 gap-y-1.5 min-[640px]:gap-y-2.5 text-[10.5px] min-[640px]:text-[10px] min-[960px]:text-xs font-mono">
             <a
               href="https://www.behance.net/LACh_"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors break-all sm:break-normal"
+              class="inline-flex max-w-full items-center justify-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-1.5 min-[640px]:px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors whitespace-nowrap"
             >
               <span class="inline-flex items-center justify-center w-5 h-5 bg-[#1769FF] text-white shrink-0">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current">
@@ -473,42 +496,40 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
               <span>www.behance.net/LACh_</span>
             </a>
 
-            <span aria-hidden="true" class="text-[var(--ink-soft)] font-bold">|</span>
-
             <a
               href="https://www.behance.net/MiPortfolio?fb_aggregation_id=288381481237582"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors break-all sm:break-normal"
+              class="inline-flex max-w-full items-center justify-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-1.5 min-[640px]:px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors whitespace-nowrap"
             >
-              <span class="inline-flex items-center justify-center w-4 h-4 rounded-[2px] border border-current shrink-0">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3 fill-current">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-[2px] border border-current shrink-0">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current">
                   <path d="M8.84 10.83c.65-.32 1.07-.9 1.07-1.76 0-1.64-1.26-2.42-3.28-2.42H2v10.7h4.88c2.22 0 3.55-.96 3.55-2.79 0-1.15-.57-1.99-1.59-2.73ZM4.46 8.53h1.85c.86 0 1.36.34 1.36 1.01 0 .71-.52 1.06-1.42 1.06H4.46V8.53Zm2.18 6.94H4.46v-2.45h2.25c1.02 0 1.59.42 1.59 1.24 0 .82-.61 1.21-1.66 1.21Zm10.71-7.82h-4.36V6.3h4.36v1.35Zm-2.16 1.38c-2.34 0-3.95 1.66-3.95 4.02 0 2.42 1.57 4.08 4.04 4.08 1.88 0 3.23-.91 3.68-2.47h-2.15c-.23.5-.76.81-1.46.81-1.08 0-1.79-.67-1.87-1.82h5.66c.04-.24.06-.49.06-.75 0-2.26-1.47-3.87-3.9-3.87Zm-1.72 3.16c.14-.92.76-1.5 1.72-1.5.98 0 1.58.56 1.68 1.5h-3.4Z" />
                 </svg>
               </span>
               <span>www.behance.net/MiPorfolio</span>
             </a>
 
-            <span aria-hidden="true" class="text-[var(--ink-soft)] font-bold">|</span>
-
             <a
               href="https://www.linkedin.com/in/lucianoachiesa/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors break-all sm:break-normal"
+              class="inline-flex max-w-full items-center justify-center gap-1.5 font-bold text-[var(--ink-main)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] px-1.5 min-[640px]:px-2 py-0.5 border border-transparent hover:border-[#121110] transition-colors whitespace-nowrap"
             >
-              <span class="px-1 bg-[var(--accent)] text-[var(--accent-ink)] font-sans font-black text-[11px] border border-[#121110] shrink-0">In</span>
+              <span class="inline-flex items-center justify-center w-5 h-5 bg-[var(--accent)] text-[var(--accent-ink)] font-sans font-black text-[10px] leading-none border border-[#121110] shrink-0">In</span>
               <span>linkedin.com/in/lucianoachiesa</span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- Grilla principal sin huecos: Columna izquierda (Skills + Educación) | Columna derecha (Experiencia Destacada + Trayectoria anterior) -->
+      <!-- Grilla principal sin huecos: Columna izquierda (Skills + Educación) | Columna derecha (Experiencia Destacada + Trayectoria anterior).
+           En una sola columna (phone/tablet) el orden visual se invierte con order-*: Experiencia -> Skills -> Educación,
+           sin duplicar bloques de HTML y sin alterar la ubicación de las columnas en escritorio (lg:order-none). -->
       <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- Columna izquierda: Skills contraído + Educación pegada debajo sin huecos -->
-        <aside id="skills" class="lg:col-span-4 min-w-0 space-y-6 scroll-mt-20">
+        <!-- Columna izquierda en escritorio (Skills contraído + Educación pegada debajo sin huecos) / 2.ª en una sola columna -->
+        <aside id="skills" class="order-2 lg:order-none lg:col-span-4 min-w-0 space-y-6 scroll-mt-20">
           <details class="panel-soft-border bg-[var(--bg-surface)] p-5 sm:p-6 group reveal-block">
             <summary class="cursor-pointer list-none flex items-center justify-between border-b border-[var(--border-hard)]/25 pb-2">
               <h2 class="text-xs font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Skills</h2>
@@ -587,8 +608,8 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
           </section>
         </aside>
 
-        <!-- Columna derecha: Experiencia destacada (1er ítem desplegado siempre) + Trayectoria anterior -->
-        <div class="lg:col-span-8 min-w-0 space-y-6">
+        <!-- Columna derecha en escritorio / 1.ª en una sola columna: Experiencia destacada (1er ítem desplegado siempre) + Trayectoria anterior -->
+        <div class="order-1 lg:order-none lg:col-span-8 min-w-0 space-y-6">
           <section id="experiencia" class="panel-soft-border bg-[var(--bg-page)] p-5 sm:p-6 md:p-8 reveal-block scroll-mt-20">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hard)]/25 pb-3 mb-6">
               <h2 class="text-sm font-black tracking-[0.2em] uppercase text-[var(--ink-main)]">Experiencia Destacada</h2>
@@ -650,31 +671,31 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
         id="contacto"
         class="mt-6 border-2 border-[var(--border-hard)] bg-[var(--card-invert-bg)] text-[var(--card-invert-ink)] p-5 sm:p-6 md:p-8 scroll-mt-24 reveal-block"
       >
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-xl">
+        <div class="flex flex-col min-[900px]:flex-row min-[900px]:items-center justify-between gap-6 min-[900px]:gap-8">
+          <div class="w-full min-w-0 max-w-xl min-[900px]:max-w-[58%] space-y-2">
             <span class="inline-block bg-[var(--accent)] text-[#121110] text-[10px] font-black uppercase tracking-[0.18em] px-2.5 py-0.5">
               Contacto Directo
             </span>
-            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">
+            <h2 class="text-xl sm:text-2xl min-[900px]:text-[1.6rem] font-black uppercase tracking-tight leading-[1.12] text-balance">
               ¿Armamos tu próximo proyecto visual o&nbsp;web?
             </h2>
-            <p class="text-xs sm:text-sm opacity-85 leading-relaxed">
-              Escribime directo por correo o WhatsApp con tu idea, plazos o consulta y lo vemos en&nbsp;detalle.
+            <p class="text-xs sm:text-sm opacity-85 leading-relaxed text-pretty">
+              Escribime directo por correo o WhatsApp con tu idea, plazos o consulta y lo vemos en detalle.
             </p>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <div class="flex w-full flex-col items-stretch gap-3 min-[900px]:w-[19rem] min-[900px]:shrink-0 xl:w-[20rem]">
             <a
               href={gmailComposeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="group px-4 py-3 border-2 border-[#F4F3EF]/30 bg-transparent text-[#F4F3EF] hover:bg-[#EA4335] hover:border-[#EA4335] hover:text-white transition-colors inline-flex items-center justify-between gap-3 text-xs font-mono font-bold break-all sm:break-normal"
+              class="group px-3.5 py-3 sm:px-4 border-2 border-[#F4F3EF]/30 bg-transparent text-[#F4F3EF] hover:bg-[#EA4335] hover:border-[#EA4335] hover:text-white transition-colors inline-flex items-center justify-between gap-2.5 text-[11px] sm:text-xs font-mono font-bold"
             >
               <span class="inline-flex items-center gap-2 min-w-0">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
                   <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z" />
                 </svg>
-                <span>{emailContacto}</span>
+                <span class="truncate">{emailContacto}</span>
               </span>
               <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0">↗</span>
             </a>
@@ -683,7 +704,7 @@ const whatsappUrl = `https://wa.me/${telefonoRaw}?text=${encodeURIComponent('Hol
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="group px-4 py-3 border-2 border-[var(--accent)] bg-[var(--accent)] text-[#121110] hover:bg-[#25D366] hover:border-[#25D366] hover:text-[#121110] transition-colors inline-flex items-center justify-between gap-3 text-xs font-mono font-black uppercase"
+              class="group px-3.5 py-3 sm:px-4 border-2 border-[var(--accent)] bg-[var(--accent)] text-[#121110] hover:bg-[#25D366] hover:border-[#25D366] hover:text-[#121110] transition-colors inline-flex items-center justify-between gap-2.5 text-[11px] sm:text-xs font-mono font-black uppercase"
             >
               <span class="inline-flex items-center gap-2">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0">
