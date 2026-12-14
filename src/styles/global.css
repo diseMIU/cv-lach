@@ -513,6 +513,11 @@ html.dark .edu-title-highlight:hover,
     margin: 0 !important;
   }
 
+  #skills details[open] > div,
+  #skills details > div {
+    display: block !important;
+  }
+
   #skills ul.space-y-2\.5 > li {
     padding: 1.2mm 2.2mm !important;
     font-size: 7.3pt !important;
@@ -558,14 +563,15 @@ html.dark .edu-title-highlight:hover,
     padding: 3.5mm 4mm !important;
   }
 
+  details.history-accordion-accent > div {
+    display: block !important;
+    margin-top: 2mm !important;
+    padding-top: 2mm !important;
+  }
+
   details.history-accordion-accent summary {
     font-size: 8.5pt !important;
     padding-bottom: 1.5mm !important;
-  }
-
-  details.history-accordion-accent > div {
-    margin-top: 2mm !important;
-    padding-top: 2mm !important;
   }
 
   details.history-accordion-accent > div > div {
@@ -590,28 +596,11 @@ html.dark .edu-title-highlight:hover,
     font-size: 7pt !important;
   }
 
-  /* Fila lado a lado en impresión: Trayectoria Anterior + Contacto Directo */
-  main > div:has(details.history-accordion-accent),
-  .print-history-contact-row {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 3mm !important;
-    align-items: start !important;
-    grid-column: 1 / -1 !important;
-  }
-
-  main > div:has(details.history-accordion-accent) > details.history-accordion-accent,
-  .print-history-contact-row > details.history-accordion-accent {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    height: 100% !important;
-  }
-
   #contacto {
     background: #2B2D2F !important;
     color: #F4F3EF !important;
     border-color: #121110 !important;
-    margin-top: 0 !important;
+    margin-top: 2.5mm !important;
     margin-bottom: 0 !important;
     padding: 3.5mm 4mm !important;
     break-inside: avoid !important;
@@ -636,10 +625,20 @@ html.dark .edu-title-highlight:hover,
     text-decoration: none !important;
   }
 
-  /* Muestra el número 362 514-3382 en el enlace/botón de WhatsApp de #contacto solo al imprimir */
-  #contacto a[href*="wa.me"]::after,
-  #contacto a[href*="whatsapp.com"]::after {
-    content: " · 362 514-3382" !important;
+  #contacto a[href*="wa.me"],
+  #contacto a[href*="whatsapp.com"],
+  #contacto a.bg-\[var\(--accent\)\] {
+    background-color: #D6E600 !important;
+    border-color: #D6E600 !important;
+    color: #121110 !important;
+    -webkit-text-fill-color: #121110 !important;
     font-weight: 700 !important;
+  }
+
+  #contacto a[href*="wa.me"] *,
+  #contacto a[href*="whatsapp.com"] *,
+  #contacto a.bg-\[var\(--accent\)\] * {
+    color: #121110 !important;
+    -webkit-text-fill-color: #121110 !important;
   }
 }
