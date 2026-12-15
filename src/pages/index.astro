@@ -269,14 +269,6 @@ const telefonoVisible =
         <div class="relative z-10 ml-auto flex md:hidden items-center justify-end gap-1.5 min-w-0 shrink-0">
           <button
             type="button"
-            id="export-pdf-btn-mobile"
-            class="px-2 min-[400px]:px-2.5 py-2 text-[11px] font-mono font-bold uppercase whitespace-nowrap bg-[var(--accent)] text-[var(--accent-ink)] border-[1.5px] border-[#121110] cursor-pointer"
-          >
-            PDF ↗
-          </button>
-
-          <button
-            type="button"
             id="mobile-menu-btn"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
@@ -298,6 +290,16 @@ const telefonoVisible =
         <nav aria-label="Navegación móvil" class="flex flex-col gap-2 text-xs font-bold uppercase tracking-wider">
           <a href="#experiencia" data-mobile-nav-link class="nav-box px-3 py-2.5">Experiencia</a>
           <a href="#contacto" data-mobile-nav-link class="nav-box px-3 py-2.5">Contacto</a>
+
+          <!-- Acción PDF dentro del cajón: la barra superior queda limpia en mobile/tablet -->
+          <button
+            type="button"
+            id="export-pdf-btn-mobile"
+            class="mt-1 w-full min-h-[44px] px-3.5 py-2.5 inline-flex items-center justify-between gap-2 text-left text-xs font-mono font-bold uppercase tracking-wider bg-[var(--accent)] text-[var(--accent-ink)] border-[1.5px] border-[#121110] hover:opacity-90 active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
+          >
+            <span>PDF</span>
+            <span aria-hidden="true" class="text-sm leading-none">↗</span>
+          </button>
         </nav>
 
         <div class="pt-3 border-t border-[var(--border-hard)]/20 flex items-center justify-between gap-2">
